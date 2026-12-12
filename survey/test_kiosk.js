@@ -84,7 +84,7 @@ function browser(mode='success', offline=false) {
     addEventListener() {}, documentElement: {lang:'en'},
   };
   const window = {
-    RSSL_CONFIG: {supabaseUrl:'https://example.supabase.co', publishableKey:'sb_publishable_TEST'},
+    RSSL_CONFIG: {submitUrl:'https://yslpaxzfpdzxzhuspmij.supabase.co/functions/v1/rssl-submit',kioskId:'kiosk_test'},
     events: {},
     addEventListener(kind, handler) { this.events[kind] = handler; },
   };
@@ -141,6 +141,9 @@ async function test() {
   for(let i=0;i<5;i++)s.click('option');
   await settle();
   assert.equal(s.calls.length, 1, 'One response posted');
+  assert.equal(s.calls[0].url, 'https://yslpaxzfpdzxzhuspmij.supabase.co/functions/v1/rssl-submit');
+  assert.equal(s.calls[0].options.headers['x-rssl-kiosk'],'kiosk_test');
+  assert.ok(!('apikey' in s.calls[0].options.headers));
   const payload = JSON.parse(s.calls[0].options.body);
   assert.deepEqual(
     [payload.visit_type,payload.discovery_source,payload.google_today,payload.experience,payload.improvement],

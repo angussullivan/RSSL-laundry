@@ -229,13 +229,11 @@ window.addEventListener('error', function(e) {
 });
 </script>
 <script>
-// PUBLIC browser configuration. Use only the Supabase publishable key.
-// Never place your Supabase secret key, database password or service-role key here.
+// Public survey-only client ID. It cannot be used as a database key.
 window.RSSL_CONFIG = {
-  supabaseUrl: 'https://mfsdnfhoifahvlsjzzxf.supabase.co',
-  publishableKey: 'sb_publishable_FOhCuYIbI-jyBeMecTG98g_VpzN276d'
+  submitUrl: 'https://yslpaxzfpdzxzhuspmij.supabase.co/functions/v1/rssl-submit',
+  kioskId: 'kiosk_7181fe33998ca6b970ef3a99c2d6760f1b2f'
 };
-
 </script>
 <script>
 (() => {
@@ -248,8 +246,9 @@ window.RSSL_CONFIG = {
   const ACQUISITION_PREVIEW = new URLSearchParams(window.location?.search || '').get('preview_v2') === '1';
   const ACQUISITION_V2_ACTIVE = ACQUISITION_V2_ENABLED || ACQUISITION_PREVIEW;
   const cfg = window.RSSL_CONFIG || {};
-  const live = /^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(cfg.supabaseUrl || '') && !!cfg.publishableKey && !ACQUISITION_PREVIEW;
-  const ENDPOINT = live ? cfg.supabaseUrl.replace(/\/$/,'') + '/rest/v1/rssl_customer_surveys' : '';
+  const live = cfg.submitUrl === 'https://yslpaxzfpdzxzhuspmij.supabase.co/functions/v1/rssl-submit' &&
+    !!cfg.kioskId && !ACQUISITION_PREVIEW;
+  const ENDPOINT = live ? cfg.submitUrl : '';
   const QUEUE_KEY = 'rssl-survey-pending-v1';
   const questionsLegacy = [
     {key:'visit_type', title:'Is this your first visit?', help:'Tap one answer. There are just five quick questions.', choices:[['first','Yes, first time'],['repeat','No, I’ve been before'],['unsure','Prefer not to say']]},
@@ -458,7 +457,7 @@ window.RSSL_CONFIG = {
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),12000);
     try {
-      const res=await fetch(ENDPOINT,{method:'POST',mode:'cors',cache:'no-store',signal:controller.signal,headers:{'apikey':cfg.publishableKey,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify(payload)});
+      const res=await fetch(ENDPOINT,{method:'POST',mode:'cors',cache:'no-store',signal:controller.signal,headers:{'x-rssl-kiosk':cfg.kioskId,'Content-Type':'application/json'},body:JSON.stringify(payload)});
       if(res.ok)return true;
       const message=await res.text().catch(()=>'');
       if(res.status===409 && /23505|duplicate key|unique constraint/i.test(message))return true;

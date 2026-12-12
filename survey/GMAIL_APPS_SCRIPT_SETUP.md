@@ -1,54 +1,20 @@
-# RSSL Weekly Customer Insights: Gmail-based automation
+# Weekly RSSL customer report
 
-## Current status
-The Supabase database read and report calculations passed in a real GitHub
-Actions run. However, the GitHub runner's direct Gmail SMTP connections were
-disconnected on both ports 465 and 587. The old GitHub email schedule has been disabled to prevent repeated failures. The replacement below runs in **Google Apps Script**
-using **Google MailApp**; it requires a one-time authorisation by the Gmail
-account owner.
+## Switch the existing Monday report to 67 Res
 
-**No Gmail App Password or SMTP port is used in this replacement.**
+1. Open [Apps Script](https://script.google.com/home) under the existing sender account and open **RSSL Weekly Customer Insights**.
+2. Keep the existing script properties and scheduled trigger. Replace the contents of `Code.gs` with the [complete updated script](https://raw.githubusercontent.com/angussullivan/RSSL-laundry/main/scripts/RSSL_Weekly_Email_Apps_Script.gs). Save it.
+3. Run `verifyRsslMigration` once. This checks 42 days of data and logs only a count. It does not send email. On first run the script uses its old credential solely at the old project to obtain a report-only token. After a successful read it saves the new token in Script Properties.
+4. Confirm that the output agrees with the last 42 days in the destination, then run the check again using the saved token. Preserve the scheduled `sendWeeklyRsslReport` trigger and the last-sent-week property.
+5. Once verified, remove the obsolete `RSSL_SUPABASE_SECRET_KEY` property from the private script. Never put a 67 Res administrator key into the script, the website or the repository. Limit script editor access to the owner.
 
-## Install the replacement (once)
-
-1. While signed into **angussullivan@gmail.com**, open
-   <https://script.google.com/home/projects/create>. Create a project named
-   `RSSL Weekly Customer Insights`.
-2. Replace everything in `Code.gs` with the complete source from:
-   <https://raw.githubusercontent.com/angussullivan/RSSL-laundry/main/scripts/RSSL_Weekly_Email_Apps_Script.gs>
-   Save (Ctrl+S or the Save icon). The public source contains no secret keys.
-3. Click the **gear icon (Project Settings)** on the left. Under **Script
-   properties** select **Add script property**. Add **just one property**:
-   - `RSSL_SUPABASE_SECRET_KEY` = the modern `sb_secret_...` value copied from
-     the **RSSL Customer Survey** Supabase project's Settings > API Keys >
-     Secret keys. **Never** paste this key in GitHub public source or a chat.
-   Save the script properties.
-4. Return to the **Editor**. In the function selector at the top,
-   choose `sendTestReportNow`, then click **Run**. Google will request
-   authorisation for the script to send emails and access the Supabase API.
-   Review the permissions and approve only if you trust the copied source.
-   This run should produce an email with **[TEST · Current week to date]** in the subject,
-   for the **current Monday-to-today reporting period**. That avoids
-   receiving a misleading empty report from before the survey was launched.
-5. Check the Gmail Inbox and **Sent** folder for:
-   `[TEST · Current week to date] ...`.
-   If there is an error, open **Executions** in Apps Script to review it.
-6. After confirming the test email, choose the function
-   `installMondaySchedule` and click **Run** once. This safely replaces any
-   pre-existing trigger for `sendWeeklyRsslReport`.
-   It creates an installable Monday morning trigger in the
-   `Australia/Sydney` time zone, nominally **6:00am**.
-   Google Apps Script schedules `nearMinute(0)` within a ±15-minute window;
-   it **does not guarantee an exact delivery minute**.
-7. Optionally, verify the trigger under the clock icon **Triggers** on the
-   left; it should show `sendWeeklyRsslReport`, Time-driven, Weekly, Monday.
+If the check fails, keep the old project online. Restore the previous script version if needed. Never delete the original project until final reconciliation, kiosk verification and report activation.
 
 ## How the scheduled email works
 
 - `sendTestReportNow`: partial **current week**, clearly marked TEST.
 - `sendWeeklyRsslReport`: full **previous Monday–Sunday** (Sydney local dates).
-- Reads Supabase server-side via HTTPS using `RSSL_SUPABASE_SECRET_KEY` in
-  **Apps Script Properties**, not the kiosk's browser key.
+- Reads only the survey endpoint using the private `RSSL_REPORT_TOKEN` script property.
 - Sends aggregate first-time/returning customer, Google Maps/Search discovery,
   Google usage today, satisfaction and improvement metrics.
 - Each weekly report now compares **Last week**, **Previous week** and a **6-week average / benchmark**.
@@ -62,32 +28,7 @@ account owner.
 - Customer responses are anonymous. There is no verified paid-ad attribution,
   laundromat revenue or Google Ads spend in this report.
 
-## Security and maintenance
-
-- Keep the Apps Script project private, with no external editor collaborators.
-- **Script Properties are accessible to people who can edit the script.** Limit
-  project access accordingly.
-- The `sb_secret_` key bypasses Supabase row-level security, so treat it as
-  a powerful private server credential.
-- Do not deploy Apps Script as a public web app. Only the built-in time-driven
-  trigger and owner-initiated runs are required.
-- Once the new setup works, **delete** the now-unused
-  `RSSL_GMAIL_APP_PASSWORD` from GitHub Actions Secrets and revoke that
-  Google App Password at <https://myaccount.google.com/apppasswords>.
-  The reporting script's Supabase secret can also be removed from GitHub
-  if GitHub reporting previews are no longer needed.
-- To stop the schedule, delete the `sendWeeklyRsslReport` trigger from Triggers.
 
 ## Troubleshooting
 
-- `Missing RSSL_SUPABASE_SECRET_KEY`: check Project Settings > Script properties
-  for exact spelling and ensure you pasted the RSSL project's **Secret key**,
-  not a publishable key.
-- HTTP 401/403: Supabase key is incorrect or access was revoked; replace the
-  Apps Script property with a new server-side key.
-- Gmail authorisation warning: only authorise from the Gmail account that
-  should send the report; this is a private, owner-controlled script.
-- If the test shows no customer records, verify the reporting date and the
-  table in Supabase. Historical weeks predating installation may be empty.
-- If no Monday email appears, check Apps Script > **Executions** and **Triggers**;
-  Google can delay a time-driven trigger.
+Check **Executions** for the most recent result, then **Triggers** for Monday scheduling. If authorisation fails, check that the correct private script is open. The token and any original credentials must stay private. A fresh deployment needs an authorised report token. A full database key cannot replace it.

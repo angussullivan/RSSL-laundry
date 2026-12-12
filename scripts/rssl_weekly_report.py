@@ -9,6 +9,7 @@ import datetime as dt
 import html
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -16,8 +17,7 @@ import urllib.request
 from zoneinfo import ZoneInfo
 
 SYDNEY = ZoneInfo("Australia/Sydney")
-URL = "https://mfsdnfhoifahvlsjzzxf.supabase.co"
-TABLE = "rssl_customer_surveys"
+URL = "https://yslpaxzfpdzxzhuspmij.supabase.co/functions/v1/rssl-weekly-read"
 TO_KEY = "RSSL_REPORT_TO"
 API_KEY = "SUPABASE_SECRET_KEY"
 DISPLAY = {
@@ -69,17 +69,13 @@ def as_utc_iso(date):
 
 
 def read_week(start, end, key):
+    if not re.fullmatch(r"[a-f0-9]{64}", key):
+        raise RuntimeError("Use a read-only RSSL report token for the weekly report")
     params = urllib.parse.urlencode({
-        "select": "submission_id,submitted_at,visit_type,discovery_source,google_today,experience,improvement",
-        "submitted_at": "gte." + as_utc_iso(start),
-        "order": "submitted_at.asc",
-        "limit": "1000",
+        "from": as_utc_iso(start), "to": as_utc_iso(end), "limit": "1000", "offset": "0"
     })
-    # Add the upper bound as a second filter for the same column.
-    upper = urllib.parse.urlencode({"submitted_at": "lt." + as_utc_iso(end)})
-    endpoint = URL + "/rest/v1/" + TABLE + "?" + params + "&" + upper
-    req = urllib.request.Request(endpoint, headers={
-        "apikey": key,
+    req = urllib.request.Request(URL + "?" + params, headers={
+        "x-rssl-report": key,
         "Accept": "application/json",
     })
     try:
@@ -253,7 +249,7 @@ def send_email(label, text, html_body):
 
 def main():
     dry_run = "--dry-run" in sys.argv
-    key = required(API_KEY)
+    key = os.environ.get("RSSL_REPORT_TOKEN") or required(API_KEY)
     (start, end), (older_start, older_end) = week_windows()
     recent = read_week(start, end, key)
     older = read_week(older_start, older_end, key)

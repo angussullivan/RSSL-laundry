@@ -4,7 +4,7 @@
 
 ## Design
 - A single self-contained file, `survey/index.html`, contains the customer-facing
-  HTML, CSS, JavaScript, public Supabase URL and **publishable** key.
+  HTML, CSS, JavaScript, survey endpoint and public kiosk identifier.
 - Do not edit `survey/app.js`, `survey/config.js` or `survey/styles.css`:
   they were retired and removed to avoid having conflicting versions.
 - The small `sw.js` service worker enables offline re-opening of the survey after
@@ -32,7 +32,7 @@
 
 The survey is tuned for the **Samsung Galaxy Tab A11+ Wi-Fi 128GB** in
 **landscape** (wide-screen) orientation:
-- Four columns of language-selection tiles (11 languages across three rows).
+- Four columns of language-selection tiles (12 languages across three rows).
 - Three columns of large answer buttons in landscape so even the longest
   question remains compact without tiny tap targets.
 - Compressed but readable header/logo and spacing at typical 16:10 tablet
@@ -54,7 +54,7 @@ on the actual hardware before leaving the kiosk unattended.
 
 ## Acquisition Survey V2 — LIVE (18 November 2026)
 
-The live survey uses the conditional five-question design in all 11 languages.
+The live survey uses the conditional five-question design in all 12 languages.
 The launch followed a read-only Supabase schema check, anon INSERT grant,
 and successful real database tests for both V2 branches **and a legacy V1 row**.
 All synthetic test records were confirmed removed; anonymous SELECT was blocked.
@@ -71,16 +71,6 @@ All synthetic test records were confirmed removed; anonymous SELECT was blocked.
   historical source comparisons remain valid.
 - Old queued submissions with no V2 fields remain accepted.
 
-**Weekly report handoff remains:** GitHub's public
-`scripts/RSSL_Weekly_Email_Apps_Script.gs` has the V2 reporting changes
-enabled. The privately hosted Google Apps Script **does not sync from GitHub**.
-The owner must paste the updated complete script into the existing `Code.gs`
-and run `sendTestReportNow` to check the new acquisition sections.
-The Monday ~06:00 Sydney trigger remains installed; it need not be recreated.
-
-Rollout, testing and rollback details:
-[ACQUISITION_V2_ROLLOUT.md](ACQUISITION_V2_ROLLOUT.md).
-
 ## When the internet is down
 - A previously loaded survey can reopen via the service-worker cache.
 - Finished responses are saved to this tablet's local storage and retried every
@@ -91,39 +81,22 @@ Rollout, testing and rollback details:
 - If a response says *Upload not yet confirmed*, check the tablet internet access.
   No old unsent entries are silently discarded.
 
-## Security
-- The public page intentionally contains a `sb_publishable_` key; it does not
-  contain a server/admin key or password.
-- Supabase Row Level Security should remain INSERT-only for anonymous visitors.
-  Confirm the `anon` role cannot SELECT/UPDATE/DELETE customer responses.
-- The private `sb_secret_` key and Gmail App Password are stored only as GitHub
-  Actions repository secrets, never in the website or code.
-- There is no free-text input, analytics tracker, account creation, or request for
-  names/contact details. However, this is a public write endpoint, so anonymous
-  spamming is theoretically possible; interpret sample sizes with that in mind.
+## Survey storage
+
+The 67 Res Supabase project stores submissions in `public.rssl_customer_surveys` and the notification timestamp in `public.rssl_survey_notify_state`. The tablet submits only through the `rssl-submit` function. Row-level security is enabled and browser roles have no direct table privileges. The kiosk ID is public and gives no database access. Keep all database keys out of these files.
+
+Reload the online kiosk without clearing its site data. The service worker retains the submission queue and redirects submissions from older open pages. Submission IDs prevent double-counting on retries. The earlier SQL files describe the previous project. Do not grant anonymous access on the new project.
 
 ## Continuous testing
 The GitHub workflow `RSSL Survey Quality Checks` runs when survey/report code
 changes. It uses only built-in Node and Python libraries:
-- `node survey/test_kiosk.js` — 11 translation sets; kiosk flow; English data
+- `node survey/test_kiosk.js` — 12 translation sets; kiosk flow; English data
   codes; offline retries; duplicate and error handling; reset
 - `node survey/test_sw.js` — offline boot/cache migration/homepage isolation
 - `python -m unittest discover -s scripts -p 'test_rssl_weekly_report.py' -v`
   — 8 tests for reporting calculations, Sydney time boundaries, Supabase auth
   request and mocked Gmail SMTP composition
 
-These tests do **not** prove the live tablet's screen sizing, the actual Supabase
-security policies, or Gmail SMTP deliverability. Do a real-device walkthrough
-and one live weekly-report send test before relying on the kiosk unattended.
-
 ## Weekly email
-See [WEEKLY_REPORT_SETUP.md](WEEKLY_REPORT_SETUP.md).
-The report is generated by GitHub Actions every Monday at 9:17am Sydney time.
-A successful dry run only proves data retrieval and report generation. A
-`dry_run=false` workflow_dispatch is needed to verify actual Gmail delivery.
 
-**Long-term GitHub limitation:** scheduled workflows in public GitHub repositories
-are automatically disabled after 60 days without repository activity. This
-repository is public. Monitor the weekly workflow, or move report scheduling
-to an alternative scheduler for durable unattended operation. GitHub also
-warns that scheduled jobs can occasionally be delayed/skipped under high load.
+[Google Apps Script setup](GMAIL_APPS_SCRIPT_SETUP.md) covers the private Monday report and the verification function that sends no email. The GitHub report is a manual preview. Its existing Actions secret slot `RSSL_SUPABASE_SECRET_KEY` now accepts only a scoped report token. For local use set `RSSL_REPORT_TOKEN`. Never supply a project administrator key.

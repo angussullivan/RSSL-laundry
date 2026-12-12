@@ -29,7 +29,7 @@ function all(root,pred){
 function simulate(v2,preview){
   const elements=Object.fromEntries(['view','connection','setup-banner','footer-message'].map(k=>[k,new Node('div')]));
   const doc={getElementById:k=>elements[k],createElement:k=>new Node(k),addEventListener(){},documentElement:{lang:'en'}};
-  const win={RSSL_CONFIG:{supabaseUrl:'https://mfsdnfhoifahvlsjzzxf.supabase.co',publishableKey:'sb_publishable_TEST'},location:{search:preview?'?preview_v2=1':''},
+  const win={RSSL_CONFIG:{submitUrl:'https://yslpaxzfpdzxzhuspmij.supabase.co/functions/v1/rssl-submit',kioskId:'kiosk_test'},location:{search:preview?'?preview_v2=1':''},
     callbacks:{},addEventListener(k,f){this.callbacks[k]=f;}};
   const storage=new Map();
   const localStorage={getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)};

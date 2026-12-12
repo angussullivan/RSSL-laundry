@@ -1,47 +1,29 @@
-"""Read-only schema preflight for the RSSL Customer Survey Supabase project.
-
-Only column names and status codes are printed, never customer responses or secrets.
-The GitHub workflow supplies the secret through Actions Secrets.
-"""
-import json
-import os
+"""Validate the kiosk submission contract without a live customer write."""
+import pathlib
+import re
 import urllib.error
-import urllib.parse
 import urllib.request
 
-ROOT = "https://mfsdnfhoifahvlsjzzxf.supabase.co/rest/v1/rssl_customer_surveys"
-KEY = os.environ["SUPABASE_SECRET_KEY"]
-HEADERS = {"apikey": KEY, "Accept": "application/json"}
+ENDPOINT = "https://yslpaxzfpdzxzhuspmij.supabase.co/functions/v1/rssl-submit"
+ORIGIN = "https://www.reservoirlaundry.com.au"
 
+def check():
+    source = pathlib.Path("survey/index.html").read_text(encoding="utf-8")
+    if ENDPOINT not in source or "sb_secret_" in source or "sb_publishable_" in source:
+        raise RuntimeError("Check the dedicated survey endpoint and browser configuration")
+    client = re.search(r"kioskId:\s*'(kiosk_[a-f0-9]+)'", source)
+    if not client:
+        raise RuntimeError("Missing kiosk identifier")
+    req = urllib.request.Request(ENDPOINT, method="OPTIONS", headers={
+        "Origin": ORIGIN, "Access-Control-Request-Method":"POST",
+        "Access-Control-Request-Headers":"content-type,x-rssl-kiosk",
+    })
+    with urllib.request.urlopen(req, timeout=15) as resp:
+        if (resp.headers.get("Access-Control-Allow-Origin") != ORIGIN
+            or "x-rssl-kiosk" not in resp.headers.get("Access-Control-Allow-Headers","").lower()):
+            raise RuntimeError("Kiosk CORS check failed")
+    print("Kiosk configuration and CORS passed")
+    return client.group(1)
 
-def fetch_columns():
-    req = urllib.request.Request(ROOT + "?select=*&limit=1", headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=15) as response:
-        data = json.load(response)
-    if not isinstance(data, list):
-        raise RuntimeError("Supabase schema probe returned unexpected JSON")
-    return sorted(data[0]) if data else []
-
-
-def has_columns(cols):
-    query = urllib.parse.urlencode({"select": ",".join(cols), "limit": "0"})
-    req = urllib.request.Request(ROOT + "?" + query, headers=HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=15) as response:
-            return response.status == 200
-    except urllib.error.HTTPError as exc:
-        if exc.code == 400:
-            return False
-        raise RuntimeError("Supabase schema probe failed HTTP " + str(exc.code))
-
-
-columns = fetch_columns()
-print("Legacy survey columns:", ",".join(columns) if columns else "No data in table")
-original = ["submission_id", "submitted_at", "visit_type", "discovery_source",
-            "google_today", "experience", "improvement"]
-new = ["choice_reason", "customer_context", "discovery_detail",
-       "survey_language", "survey_version"]
-print("Original columns query successful:", has_columns(original))
-ready = has_columns(new)
-print("Acquisition V2 additive migration applied:", ready)
-print("Read-only preflight completed; no rows changed.")
+if __name__ == "__main__":
+    check()

@@ -8,7 +8,7 @@ async function main() {
   const events = {};
   const deleted = [];
   const stored = new Map();
-  const oldKeys = ['rssl-survey-app-v1','rssl-kiosk-v4','unrelated-site-cache'];
+  const oldKeys = ['rssl-survey-app-v1','rssl-kiosk-v5','unrelated-site-cache'];
   let online = true, hits=0;
   const cache = {
     async addAll(paths){for(const p of paths)stored.set(p, {ok:true,text:'cached '+p});},
@@ -16,7 +16,7 @@ async function main() {
     async put(req,response){stored.set(typeof req==='string'?req:req.url,response);},
   };
   const caches = {
-    async open(key){assert.equal(key,'rssl-kiosk-v5');return cache;},
+    async open(key){assert.equal(key,'rssl-kiosk-v6');return cache;},
     async keys(){return [...oldKeys];},
     async delete(key){deleted.push(key);return true;},
   };
@@ -27,7 +27,9 @@ async function main() {
     skipWaiting:async()=>{},
     addEventListener(kind,fn){events[kind]=fn;},
   };
-  async function fetch(request){
+  let forwarded;
+  async function fetch(request,options){
+    if (options?.method === 'POST') forwarded={request,options};
     hits++;
     if(!online) throw new Error('No internet');
     return {ok:true,marker:'network',clone(){return this;}};
@@ -43,7 +45,7 @@ async function main() {
 
   events.activate({waitUntil(p){promise=p;}});
   await promise;
-  assert.deepEqual(deleted.sort(),['rssl-kiosk-v4','rssl-survey-app-v1'],
+  assert.deepEqual(deleted.sort(),['rssl-kiosk-v5','rssl-survey-app-v1'],
     'Only survey-owned old caches are deleted');
 
   function navigation(url){
@@ -56,6 +58,14 @@ async function main() {
   assert.equal(live.marker,'network','Online request uses newest page');
   assert.equal(stored.get('./index.html').marker,'network','Canonical entry refreshed');
 
+  let relay;
+  events.fetch({request:{url:'https://mfsdnfhoifahvlsjzzxf.supabase.co/rest/v1/rssl_customer_surveys',
+    method:'POST',text:async()=>'{"submission_id":"queued"}'},respondWith(p){relay=p;}});
+  await relay;
+  assert.equal(forwarded.request,'https://yslpaxzfpdzxzhuspmij.supabase.co/functions/v1/rssl-submit');
+  assert.equal(forwarded.options.body,'{"submission_id":"queued"}');
+  assert.ok(!('apikey' in forwarded.options.headers));
+  assert.ok(forwarded.options.headers['x-rssl-kiosk']);
   online=false;
   const cached=await navigation('https://example.com/survey/?v=6');
   assert.equal(cached.marker,'network','Offline navigation falls back to latest cached page');

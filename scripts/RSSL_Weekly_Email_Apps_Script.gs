@@ -1,9 +1,11 @@
 /**
  * Reservoir Street Self Service Laundry — weekly customer insights.
  * Runs under the owner's Google account, so MailApp sends FROM that account.
- * 1) Script Properties: RSSL_SUPABASE_SECRET_KEY = sb_secret_... (never in code)
- * 2) Run sendTestReportNow() to verify actual delivery
- * 3) Run installMondaySchedule() exactly once to activate weekly sends
+ * Paste this entire file into the existing private Code.gs and save it.
+ * Keep the current Monday trigger. Run verifyRsslMigration() once without email.
+ * On the first run, the old project's existing Script Property can retrieve
+ * the report-only token. After success only RSSL_REPORT_TOKEN is needed.
+ * A new installation needs RSSL_REPORT_TOKEN in Script Properties.
  * No Gmail App Password or SMTP required.
  */
 // V2 enabled after verified live Supabase migration, anonymous INSERT, and synthetic cleanup.
@@ -11,20 +13,54 @@
 const RSSL_ACQUISITION_V2_REPORT = true;
 
 const RSSL = Object.freeze({
-  projectUrl: 'https://mfsdnfhoifahvlsjzzxf.supabase.co',
-  table: 'rssl_customer_surveys',
+  reportUrl: 'https://yslpaxzfpdzxzhuspmij.supabase.co/functions/v1/rssl-weekly-read',
   recipient: 'angussullivan@gmail.com',
   timezone: 'Australia/Sydney',
   reportName: 'RSSL Customer Insights'
 });
 
-function requireRsslSecret_() {
-  const key = PropertiesService.getScriptProperties()
-    .getProperty('RSSL_SUPABASE_SECRET_KEY');
-  if (!key || !key.startsWith('sb_secret_')) {
-    throw new Error('Set RSSL_SUPABASE_SECRET_KEY in Apps Script > Project Settings > Script Properties.');
+// Do not include error bodies, credentials or request details in logs.
+function rsslGetArray_(url, headers) {
+  let response;
+  try {
+    response = UrlFetchApp.fetch(url, {
+      method: 'get',
+      headers: headers,
+      followRedirects: false,
+      muteHttpExceptions: true
+    });
+  } catch (_) {
+    throw new Error('Could not reach the survey reporting service.');
   }
-  return key;
+  const status = response.getResponseCode();
+  if (status !== 200) {
+    throw new Error('Survey report request failed (HTTP ' + status + ').');
+  }
+  let data;
+  try { data = JSON.parse(response.getContentText()); }
+  catch (_) { throw new Error('The survey reporting service returned invalid JSON.'); }
+  if (!Array.isArray(data)) throw new Error('Invalid survey report response.');
+  return data;
+}
+
+function rsslValidToken_(token) {
+  return typeof token === 'string' && /^[0-9a-f]{64}$/.test(token);
+}
+
+function rsslTransitionToken_(properties) {
+  const oldKey = properties.getProperty('RSSL_SUPABASE_SECRET_KEY');
+  if (!oldKey || !oldKey.startsWith('sb_secret_')) {
+    throw new Error('Set RSSL_REPORT_TOKEN in Script Properties to connect the report.');
+  }
+  // This credential is valid only for the original survey project.
+  const transition = rsslGetArray_(
+    'https://mfsdnfhoifahvlsjzzxf.supabase.co/rest/v1/rssl_report_transition?select=report_token&id=eq.1&limit=1',
+    {apikey: oldKey}
+  );
+  if (transition.length !== 1 || !transition[0] || !rsslValidToken_(transition[0].report_token)) {
+    throw new Error('No valid survey reporting token was available for migration.');
+  }
+  return transition[0].report_token;
 }
 
 function addRsslDays_(dateString, days) {
@@ -50,44 +86,45 @@ function sydneyMidnightUtc_(dateString) {
 }
 
 function rsslSurveyRows_(startUtc, endUtc) {
-  const key = requireRsslSecret_();
-  const fields = [
-    'submission_id', 'submitted_at', 'visit_type', 'discovery_source',
-    'google_today', 'experience', 'improvement'
-  ];
-  if (RSSL_ACQUISITION_V2_REPORT) {
-    fields.push('choice_reason','customer_context','discovery_detail','survey_language','survey_version');
+  const properties = PropertiesService.getScriptProperties();
+  const savedToken = properties.getProperty('RSSL_REPORT_TOKEN');
+  const token = savedToken == null ? rsslTransitionToken_(properties) : savedToken;
+  if (!rsslValidToken_(token)) {
+    throw new Error('Check RSSL_REPORT_TOKEN in Script Properties.');
   }
-  const fieldList = fields.join(',');
   const rows = [];
   const limit = 1000;
+  // The report endpoint orders each page by submitted_at, then submission_id.
   for (let offset = 0; offset < 200000; offset += limit) {
     const query = [
-      'select=' + encodeURIComponent(fieldList),
-      'submitted_at=gte.' + encodeURIComponent(startUtc),
-      'submitted_at=lt.' + encodeURIComponent(endUtc),
-      'order=submitted_at.asc',
-      'limit=' + limit,
-      'offset=' + offset
+      'from=' + encodeURIComponent(startUtc),
+      'to=' + encodeURIComponent(endUtc),
+      'offset=' + offset,
+      'limit=' + limit
     ].join('&');
-    const url = RSSL.projectUrl + '/rest/v1/' + RSSL.table + '?' + query;
-    const response = UrlFetchApp.fetch(url, {
-      method: 'get',
-      headers: {apikey: key, Accept: 'application/json'},
-      muteHttpExceptions: true
-    });
-    const status = response.getResponseCode();
-    if (status !== 200) {
-      throw new Error('Supabase report request failed (HTTP ' + status + '). Check project key and table access.');
+    const batch = rsslGetArray_(RSSL.reportUrl + '?' + query, {'x-rssl-report': token});
+    if (batch.length > limit || batch.some(row => !row ||
+        typeof row.submission_id !== 'string' || !row.submission_id ||
+        typeof row.submitted_at !== 'string' || !Number.isFinite(Date.parse(row.submitted_at)))) {
+      throw new Error('Invalid survey report data.');
     }
-    let batch;
-    try { batch = JSON.parse(response.getContentText()); }
-    catch (_) { throw new Error('Supabase returned invalid JSON'); }
-    if (!Array.isArray(batch)) throw new Error('Supabase response was not an array');
     for (const record of batch) rows.push(record);
-    if (batch.length < limit) return rows;
+    if (batch.length < limit) {
+      // Save only after every page has been successfully read and validated.
+      if (savedToken == null) properties.setProperty('RSSL_REPORT_TOKEN', token);
+      return rows;
+    }
   }
-  throw new Error('Unusually large response volume: reporting limit reached; refusing to send incomplete counts.');
+  throw new Error('The report exceeded its size limit. No incomplete report was sent.');
+}
+
+/** Check 42 days of survey access without sending mail or modifying triggers. */
+function verifyRsslMigration() {
+  const now = new Date();
+  const from = new Date(now.getTime() - 42 * 86400000);
+  const count = rsslSurveyRows_(from.toISOString(), now.toISOString()).length;
+  console.log(count);
+  return count;
 }
 
 function rsslRatio_(data, field, choices) {
@@ -156,7 +193,7 @@ function rsslAcquisitionDetails_(last, sixWeek) {
   const languageLabels = {
     en: 'English', 'zh-CN': 'Simplified Chinese', 'zh-TW': 'Traditional Chinese',
     ja: 'Japanese', ko: 'Korean', hi: 'Hindi', id: 'Indonesian',
-    es: 'Spanish', fr: 'French', 'pt-BR': 'Portuguese', de: 'German'
+    es: 'Spanish', fr: 'French', 'pt-BR': 'Portuguese', de: 'German', ar: 'Arabic'
   };
   // The base source is 'other' for hotel and Apple Maps to respect legacy checks.
   const channel = r => r.discovery_detail === 'host_referral' ||
@@ -299,7 +336,7 @@ function rsslMail_(report) {
   console.log('Report sent to ' + RSSL.recipient);
 }
 
-/** Run this first. Tests LIVE Supabase access and sends a real email NOW. */
+/** Optional delivery test. Sends a real email immediately. */
 function sendTestReportNow() {
   const now = new Date();
   const currentMonday = currentRsslMonday_(now);
@@ -345,9 +382,11 @@ function sendWeeklyRsslReport() {
   }
 }
 
-/** Run once AFTER sendTestReportNow succeeds. Re-running is safe (no duplicates). */
+/** For new installations only, after verifying survey access. */
 function installMondaySchedule() {
-  requireRsslSecret_();
+  if (!rsslValidToken_(PropertiesService.getScriptProperties().getProperty('RSSL_REPORT_TOKEN'))) {
+    throw new Error('Run verifyRsslMigration() before installing a schedule.');
+  }
   ScriptApp.getProjectTriggers().forEach(trigger => {
     if (trigger.getHandlerFunction() === 'sendWeeklyRsslReport') ScriptApp.deleteTrigger(trigger);
   });

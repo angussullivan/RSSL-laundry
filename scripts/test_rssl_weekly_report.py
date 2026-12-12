@@ -80,13 +80,15 @@ class WeeklyReportTests(unittest.TestCase):
             seen.append(req)
             return FakeResponse()
         with mock.patch.object(report.urllib.request, "urlopen", fake_urlopen):
-            rows = report.read_week(dt.date(2026,11,16), dt.date(2026,11,23), "sb_secret_TEST")
+            rows = report.read_week(dt.date(2026,11,16), dt.date(2026,11,23), "b" * 64)
         self.assertEqual(len(rows), 3)
-        self.assertEqual(seen[0].get_header("Apikey"), "sb_secret_TEST")
+        self.assertEqual(seen[0].get_header("X-rssl-report"), "b" * 64)
         self.assertIsNone(seen[0].get_header("Authorization"))
         parameters = urllib.parse.parse_qs(urllib.parse.urlsplit(seen[0].full_url).query)
-        self.assertEqual(parameters["submitted_at"],
-                         ["gte.2026-11-15T13:00:00Z", "lt.2026-11-22T13:00:00Z"])
+        self.assertEqual(parameters["from"], ["2026-11-15T13:00:00Z"])
+        self.assertEqual(parameters["to"], ["2026-11-22T13:00:00Z"])
+        self.assertIsNone(seen[0].get_header("Apikey"))
+        self.assertIn("/functions/v1/rssl-weekly-read?", seen[0].full_url)
 
     def test_gmail_sender_constructs_message_without_network(self):
         sent = []
