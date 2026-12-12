@@ -88,15 +88,12 @@ The 67 Res Supabase project stores submissions in `public.rssl_customer_surveys`
 Reload the online kiosk without clearing its site data. The service worker retains the submission queue and redirects submissions from older open pages. Submission IDs prevent double-counting on retries. The earlier SQL files describe the previous project. Do not grant anonymous access on the new project.
 
 ## Continuous testing
-The GitHub workflow `RSSL Survey Quality Checks` runs when survey/report code
-changes. It uses only built-in Node and Python libraries:
-- `node survey/test_kiosk.js` — 12 translation sets; kiosk flow; English data
-  codes; offline retries; duplicate and error handling; reset
-- `node survey/test_sw.js` — offline boot/cache migration/homepage isolation
-- `python -m unittest discover -s scripts -p 'test_rssl_weekly_report.py' -v`
-  — 8 tests for reporting calculations, Sydney time boundaries, Supabase auth
-  request and mocked Gmail SMTP composition
 
-## Weekly email
+Run these checks from the root of this repository.
 
-[Google Apps Script setup](GMAIL_APPS_SCRIPT_SETUP.md) covers the private Monday report and the verification function that sends no email. The GitHub report is a manual preview. Its existing Actions secret slot `RSSL_SUPABASE_SECRET_KEY` now accepts only a scoped report token. For local use set `RSSL_REPORT_TOKEN`. Never supply a project administrator key.
+- `node survey/test_kiosk.js` checks 12 languages, offline retries and duplicate handling.
+- `node survey/test_acquisition_v2.js` checks the different paths for new and returning visitors.
+- `node survey/test_sw.js` checks the offline cache and handling of older open tabs.
+- `node scripts/test_google_tag.js` checks analytics configuration.
+
+The Monday email was retired on 13 December 2026. The agent that processes the survey is managed separately. The kiosk and its tests do not need a reporting key or email credentials.

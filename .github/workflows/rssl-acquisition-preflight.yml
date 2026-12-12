@@ -1,5 +1,4 @@
 name: RSSL Acquisition V2 Schema Preflight
-# Rerun schema verification after 18 Nov 2026 customer-approved migration
 
 on:
   push:
@@ -19,7 +18,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Verify Supabase schema without reading private response values
-        env:
-          SUPABASE_SECRET_KEY: ${{ secrets.RSSL_SUPABASE_SECRET_KEY }}
+      - name: Check browser access to the survey submission endpoint
         run: python scripts/rssl_acquisition_preflight.py

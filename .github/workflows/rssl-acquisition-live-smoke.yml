@@ -1,5 +1,4 @@
 name: RSSL V2 Live Schema and Submission Test
-# Retest after verified anonymous INSERT grant on 18 Nov 2026
 
 on:
   push:
@@ -20,7 +19,5 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Insert and remove synthetic V2 data using public and server keys
-        env:
-          SUPABASE_SECRET_KEY: ${{ secrets.RSSL_SUPABASE_SECRET_KEY }}
+      - name: Check the survey endpoint without submitting a response
         run: python scripts/rssl_acquisition_smoke.py

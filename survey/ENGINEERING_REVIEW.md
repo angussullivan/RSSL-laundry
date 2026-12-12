@@ -1,5 +1,7 @@
 # RSSL Customer Survey: engineering and QA review
 
+> Historical record. The Monday email was retired on 13 December 2026. The report setup and rollback instructions below no longer apply. See [current survey notes](README.md).
+
 **Review:** 18 November 2026  
 **Repository:** `angussullivan/RSSL-laundry`  
 **Live site:** https://www.reservoirlaundry.com.au/survey/  

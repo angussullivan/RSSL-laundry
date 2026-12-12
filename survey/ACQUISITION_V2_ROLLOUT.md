@@ -1,5 +1,7 @@
 # RSSL Acquisition Survey V2 — live launch record
 
+> Historical record. The Monday email was retired on 13 December 2026. The report setup and rollback instructions below no longer apply. See [current survey notes](README.md).
+
 **Date:** 18 November 2026  
 **Public survey:** https://www.reservoirlaundry.com.au/survey/  
 **Status:** LIVE; end-to-end database acceptance tests passed; owner update to
