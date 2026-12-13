@@ -193,11 +193,31 @@ html,body{max-width:100%;overflow-x:hidden}
 /* Arabic questions. The language picker stays left-to-right. */
 [dir="rtl"] .question,
 [dir="rtl"] .survey-progress-label,
+[dir="rtl"] .thanks-cute,
+[dir="rtl"] .review-invite,
 [dir="rtl"] h1,
 [dir="rtl"] .help,
 [dir="rtl"] .subtitle{letter-spacing:0}
 [dir="rtl"] .option:after{content:"↖"}
 [dir="rtl"] .brand{direction:ltr}
+
+/* Final screen. The code is sized for a phone held in front of the wall tablet. */
+.thanks-panel{text-align:center}
+.thanks-panel h1{font-size:clamp(32px,4.6vh,52px);margin:0}
+.thanks-panel .complete-mark{width:58px;height:58px;font-size:32px;margin:0 auto 8px}
+.thanks-cute{margin:6px auto 8px;max-width:22em;font-size:clamp(22px,3.1vh,34px);font-weight:750;line-height:1.25;color:#0b3939}
+.review-invite{margin:8px auto 8px;max-width:28em;font-size:clamp(16px,2.2vh,22px);line-height:1.35;color:#345e53}
+.review-qr{display:block;width:min(340px,40vh);height:auto;margin:4px auto 8px;background:#fff;padding:12px;border-radius:18px;box-shadow:0 8px 24px #143e3718}
+.thanks-panel .subtitle{margin:6px auto 4px}
+.thanks-panel .note-box{margin:10px auto;max-width:36em;text-align:start}
+.thanks-panel .big-button{min-height:64px;margin-top:6px}
+.thanks-panel .muted{margin-top:10px}
+@media (orientation:landscape) and (min-width:800px) and (max-height:700px){
+  .review-qr{width:min(240px,32vh);padding:8px}
+  .thanks-cute{font-size:22px;margin-bottom:4px}
+  .review-invite{font-size:16px;margin:4px auto}
+  .thanks-panel h1{font-size:32px}
+}
 
 </style>
   <title>Reservoir Street Laundry · Customer survey</title>
@@ -382,6 +402,36 @@ window.RSSL_CONFIG = {
     'ar':'السؤال {n} من {total}'
   };
   const LANGUAGE_BUTTON = {ar:'اللغات'};
+  // Shown only after the questions. Not stored.
+  const THANKS_CUTE = {
+    'en':'Thanks a bunch — you just made our day.',
+    'zh-CN':'太感谢啦，你让今天变得更甜了。',
+    'zh-TW':'太感謝啦，你讓今天變得更甜了。',
+    'ja':'ありがとう。今日がぱっと明るくなりました。',
+    'ko':'고마워요. 오늘이 한결 따뜻해졌어요.',
+    'hi':'शुक्रिया। आपने आज का दिन खास बना दिया।',
+    'id':'Terima kasih ya. Hari ini jadi lebih hangat.',
+    'es':'Mil gracias. Nos alegraste el día.',
+    'fr':'Merci beaucoup. Vous avez illuminé notre journée.',
+    'pt-BR':'Muito obrigado. Você alegrou o nosso dia.',
+    'de':'Ganz lieben Dank. Sie haben uns den Tag versüßt.',
+    'ar':'شكرًا من القلب. أسعدت يومنا.'
+  };
+  const REVIEW_INVITE = {
+    'en':'If you enjoyed your visit, a Google review helps others find us.',
+    'zh-CN':'如果这次体验不错，欢迎在 Google 留下评价，帮助其他人找到我们。',
+    'zh-TW':'如果這次體驗不錯，歡迎在 Google 留下評價，幫助其他人找到我們。',
+    'ja':'気に入っていただけたら、Googleの口コミが次のお客様の目印になります。',
+    'ko':'마음에 드셨다면, Google 리뷰로 다른 손님을 안내해 주세요.',
+    'hi':'अगर यहाँ अच्छा लगा, तो Google पर एक समीक्षा दूसरों को हमें ढूँढने में मदद करती है।',
+    'id':'Jika Anda senang di sini, ulasan Google membantu orang lain menemukan kami.',
+    'es':'Si te fue bien, una reseña en Google ayuda a que otros nos encuentren.',
+    'fr':'Si la visite vous a plu, un avis Google aide d’autres personnes à nous trouver.',
+    'pt-BR':'Se você gostou, uma avaliação no Google ajuda outras pessoas a nos encontrar.',
+    'de':'Wenn es Ihnen gefallen hat, hilft eine Google-Bewertung anderen, uns zu finden.',
+    'ar':'إذا أعجبتك الزيارة، فتقييم على Google يساعد الآخرين على إيجادنا.'
+  };
+  function thanksCopy(pack){return pack[language] || pack.en;}
   function progressText(current, total){
     const template = PROGRESS_LABELS[language] || PROGRESS_LABELS.en;
     // Keep the step numbers in order inside Arabic. Digits are left-to-right,
@@ -486,13 +536,28 @@ window.RSSL_CONFIG = {
       if(navigator.onLine){await flush();result=loadQueue().some(a=>a.submission_id===payload.submission_id)?'queued':'saved';}
     }catch(e){console.error(e);result='problem';}}
 
-    p.append(el('div','complete-mark','✓'),el('h1','',ui(10)),el('p','subtitle',ui(11)));
+    p.className='panel thanks-panel';
+    const inviteText=thanksCopy(REVIEW_INVITE);
+    const qr=el('img','review-qr');
+    qr.src='google-review-qr.svg';
+    qr.alt=inviteText;
+    qr.width=340;qr.height=340;
+    p.append(
+      el('div','complete-mark','✓'),
+      el('h1','',ui(10)),
+      el('p','thanks-cute',thanksCopy(THANKS_CUTE)),
+      el('p','review-invite',inviteText),
+      qr
+    );
     const msg=el('div','note-box'+((result==='queued'||result==='problem')?' warn':''));
     const messages={saved:ui(12),queued:navigator.onLine?ui(13):ui(14),demo:ui(15),problem:ui(16),empty:ui(20)};
     msg.textContent=messages[result] || ui(16);p.append(msg);
     const b=el('button','big-button',ui(17));b.type='button';b.addEventListener('click',welcome);
     p.append(b,el('p','muted',ui(18)));
-    thanksHandle=setTimeout(welcome,9000);sending=false;updateConnection();
+    // Nine seconds is shorter than unlocking a phone and framing the code.
+    // Forty seconds is long enough to scan, and the Finish button still
+    // returns immediately for the next customer.
+    thanksHandle=setTimeout(welcome,40000);sending=false;updateConnection();
   }
   function updateConnection(){
     if(!live){connection.className='connection preview';connection.textContent='Preview';return;}

@@ -186,5 +186,8 @@ async function settle(){for(let i=0;i<55;i++)await Promise.resolve();}
   assert.equal(ar.posts[0].survey_language,'ar');
   assert.equal(ar.posts[0].survey_version,2);
   assert.equal(ar.posts[0].visit_type,'first');
+  assert.equal(all(ar.elements.view,n=>n.className==='thanks-cute')[0].textContent,'شكرًا من القلب. أسعدت يومنا.');
+  assert.equal(ar.doc.documentElement.dir,'rtl','thanks screen stays right-to-left');
+  assert.ok(html.includes('setTimeout(welcome,40000)'),'final screen stays up long enough to scan');
   console.log('PASS: twelve language acquisition branches, new/returning records, preview no-write and legacy production');
 })().catch(e=>{console.error(e);process.exitCode=1;});
