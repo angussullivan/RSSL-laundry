@@ -152,6 +152,8 @@ async function test() {
   );
   assert.equal(s.queued().length, 0, 'Successful response removed from queue');
   assert.equal(s.elements(x=>x.className.startsWith('note-box'))[0].textContent,packs.ja.ui[12]);
+  assert.equal(s.elements(x=>x.className==='thanks-cute')[0].textContent,'ありがとう。今日がぱっと明るくなりました。');
+  assert.equal(s.elements(x=>x.className==='review-qr')[0].src,'google-review-qr.svg');
   s.click('big-button');
   assert.equal(s.elements(x=>x.tag==='h1')[0].textContent, 'Choose your language', 'Next customer starts on language tiles');
 
