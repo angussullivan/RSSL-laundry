@@ -200,6 +200,13 @@ html,body{max-width:100%;overflow-x:hidden}
 [dir="rtl"] .subtitle{letter-spacing:0}
 [dir="rtl"] .option:after{content:"↖"}
 [dir="rtl"] .brand{direction:ltr}
+.travel-block{margin:0 0 14px}
+.travel-block h2{font-size:clamp(26px,3.4vh,40px);margin-bottom:4px}
+.travel-block .help{margin-bottom:10px}
+.travel-block .option{min-height:clamp(52px,8vh,84px);padding:10px 16px}
+.option[aria-pressed="true"]{border-color:#0d7662;background:#e5f6f1}
+.option[aria-pressed="true"]:after,.option[aria-pressed="true"]:after{content:"✓";color:#0d7662}
+[dir="rtl"] .option[aria-pressed="true"]:after{content:"✓"}
 
 /* Final screen. The code is sized for a phone held in front of the wall tablet. */
 .thanks-panel{text-align:center}
@@ -295,10 +302,12 @@ window.RSSL_CONFIG = {
       ['resident','I live nearby'],['work_study','I work or study nearby'],
       ['staying_nearby','I am staying nearby (hotel, Airbnb, etc.)'],
       ['visiting_area','I am visiting the area'],['prefer_not','Prefer not to say']
-    ]}
+    ]},
+    {key:'travel',kind:'travel'}
   ];
   const returningQuestions = [
-    questionsLegacy[0],acqDiscover,questionsLegacy[2],questionsLegacy[3],questionsLegacy[4]
+    questionsLegacy[0],acqDiscover,questionsLegacy[2],questionsLegacy[3],questionsLegacy[4],
+    {key:'travel',kind:'travel'}
   ];
   let questions = questionsLegacy;
 
@@ -360,7 +369,7 @@ window.RSSL_CONFIG = {
     introText.append(
       el('p','eyebrow','RESERVOIR STREET · SELF SERVICE LAUNDRY'),
       el('h1','welcome-title','Choose your language'),
-      el('p','welcome-subtitle','Select a language to begin · 5 quick questions · About 20 seconds')
+      el('p','welcome-subtitle','Select a language to begin · 6 quick questions · About 20 seconds')
     );
     intro.append(logo,introText);
     p.append(intro);
@@ -432,6 +441,22 @@ window.RSSL_CONFIG = {
     'ar':'إذا أعجبتك الزيارة، فتقييم على Google يساعد الآخرين على إيجادنا.'
   };
   function thanksCopy(pack){return pack[language] || pack.en;}
+  const TRAVEL_MODES = ['walked','train','bus','car','taxi','bike'];
+  const TRAVEL_TIMES = ['under_5','5_15','15_30','over_30'];
+  const TRAVEL_COPY = {
+    'en':{mode:['How did you get here today?','Tap one.','Walked','Train','Bus','Car','Taxi / rideshare','Bike / scooter'],time:['How long did it take you?','Tap one.','Under 5 min','5–15 min','15–30 min','Over 30 min']},
+    'zh-CN':{mode:['今天你是怎么来的？','选一项。','步行','火车','公交','开车','出租车 / 网约车','自行车 / 滑板车'],time:['路上花了多久？','选一项。','不到5分钟','5–15分钟','15–30分钟','超过30分钟']},
+    'zh-TW':{mode:['今天你是怎麼來的？','選一項。','步行','火車','公車','開車','計程車 / 叫車','腳踏車 / 滑板車'],time:['路上花了多久？','選一項。','不到5分鐘','5–15分鐘','15–30分鐘','超過30分鐘']},
+    'ja':{mode:['今日はどうやって来ましたか？','1つ選んでください。','歩いて','電車','バス','車','タクシー / 配車','自転車 / キックボード'],time:['どのくらいかかりましたか？','1つ選んでください。','5分未満','5〜15分','15〜30分','30分以上']},
+    'ko':{mode:['오늘은 어떻게 오셨나요?','하나를 선택해 주세요.','걸어서','기차','버스','자동차','택시 / 차량 공유','자전거 / 킥보드'],time:['얼마나 걸렸나요?','하나를 선택해 주세요.','5분 미만','5–15분','15–30분','30분 이상']},
+    'hi':{mode:['आज आप यहाँ कैसे आए?','एक चुनें।','पैदल','ट्रेन','बस','कार','टैक्सी / राइडशेयर','साइकिल / स्कूटर'],time:['कितना समय लगा?','एक चुनें।','5 मिनट से कम','5–15 मिनट','15–30 मिनट','30 मिनट से अधिक']},
+    'id':{mode:['Bagaimana Anda datang hari ini?','Pilih satu.','Jalan kaki','Kereta','Bus','Mobil','Taksi / ojek online','Sepeda / skuter'],time:['Berapa lama perjalanannya?','Pilih satu.','Kurang dari 5 menit','5–15 menit','15–30 menit','Lebih dari 30 menit']},
+    'es':{mode:['¿Cómo llegaste hoy?','Elige una.','Caminando','Tren','Autobús','Coche','Taxi / viaje compartido','Bici / patinete'],time:['¿Cuánto tardaste?','Elige una.','Menos de 5 min','5–15 min','15–30 min','Más de 30 min']},
+    'fr':{mode:['Comment êtes-vous venu aujourd’hui ?','Choisissez une réponse.','À pied','Train','Bus','Voiture','Taxi / VTC','Vélo / trottinette'],time:['Combien de temps cela a-t-il pris ?','Choisissez une réponse.','Moins de 5 min','5–15 min','15–30 min','Plus de 30 min']},
+    'pt-BR':{mode:['Como você chegou hoje?','Escolha uma.','A pé','Trem','Ônibus','Carro','Táxi / aplicativo','Bicicleta / patinete'],time:['Quanto tempo levou?','Escolha uma.','Menos de 5 min','5–15 min','15–30 min','Mais de 30 min']},
+    'de':{mode:['Wie sind Sie heute hergekommen?','Bitte eine Antwort.','Zu Fuß','Zug','Bus','Auto','Taxi / Fahrdienst','Fahrrad / Roller'],time:['Wie lange hat es gedauert?','Bitte eine Antwort.','Unter 5 Min.','5–15 Min.','15–30 Min.','Über 30 Min.']},
+    'ar':{mode:['كيف وصلت اليوم؟','اختر واحدة.','مشيًا','قطار','حافلة','سيارة','تاكسي / تطبيق توصيل','دراجة / سكوتر'],time:['كم استغرقت الرحلة؟','اختر واحدة.','أقل من ٥ دقائق','من ٥ إلى ١٥ دقيقة','من ١٥ إلى ٣٠ دقيقة','أكثر من ٣٠ دقيقة']}
+  };
   function progressText(current, total){
     const template = PROGRESS_LABELS[language] || PROGRESS_LABELS.en;
     // Keep the step numbers in order inside Arabic. Digits are left-to-right,
@@ -441,9 +466,17 @@ window.RSSL_CONFIG = {
     return template.split('{n}').join(n).split('{total}').join(tot);
   }
 
+  function chooseTravel(field,value){
+    if(step<0||sending||questions[step].kind!=='travel')return;
+    answers[field]=value;
+    if(answers.travel_mode&&answers.travel_time){
+      const next=step+1;
+      if(next<questions.length)renderQuestion(next);else submit();
+    }else renderQuestion(step);
+  }
   function renderQuestion(idx){
     clearTimeout(thanksHandle);step=idx;
-    const q=questions[idx],tr=translation(idx),p=panel();
+    const q=questions[idx],p=panel();
     // Denominator is the active path only. Both live branches are the same length,
     // so choosing first-time or returning does not move the total. Skip still
     // counts as a step, so the bar advances by one and cannot leap to the end.
@@ -468,17 +501,36 @@ window.RSSL_CONFIG = {
     fill.setAttribute('style','width:'+Math.round((current/total)*100)+'%');
     track.append(fill);
     progress.append(row, track);
-    p.append(progress,el('h2','question',tr[0]),el('p','help',tr[1]));
-    const opts=el('div','options');
-    q.choices.forEach(([value],i)=>{
-      const b=el('button','option',tr[i+2]);b.type='button';
-      b.addEventListener('click',()=>select(value));opts.append(b);
-    });
-    p.append(opts);
+    p.append(progress);
+    if(q.kind==='travel'){
+      const copy=TRAVEL_COPY[language] || TRAVEL_COPY.en;
+      [['travel_mode',TRAVEL_MODES,copy.mode],['travel_time',TRAVEL_TIMES,copy.time]].forEach(([field,codes,text])=>{
+        const block=el('div','travel-block');
+        block.append(el('h2','question',text[0]),el('p','help',text[1]));
+        const opts=el('div','options travel-group');
+        codes.forEach((code,i)=>{
+          const b=el('button','option',text[i+2]);b.type='button';
+          if(answers[field]===code)b.setAttribute('aria-pressed','true');
+          b.addEventListener('click',()=>chooseTravel(field,code));
+          opts.append(b);
+        });
+        block.append(opts);
+        p.append(block);
+      });
+    }else{
+      const tr=translation(idx);
+      p.append(el('h2','question',tr[0]),el('p','help',tr[1]));
+      const opts=el('div','options');
+      q.choices.forEach(([value],i)=>{
+        const b=el('button','option',tr[i+2]);b.type='button';
+        b.addEventListener('click',()=>select(value));opts.append(b);
+      });
+      p.append(opts);
+    }
     const actions=el('div','actions'),back=el('button','link-button',idx===0?ui(6):ui(7));
     back.type='button';back.addEventListener('click',()=>idx===0?welcome():renderQuestion(idx-1));
     actions.append(back);
-    const skip=el('button','link-button skip',idx===4?ui(9):ui(8));
+    const skip=el('button','link-button skip',idx===questions.length-1?ui(9):ui(8));
     skip.type='button';skip.addEventListener('click',()=>select(null));
     actions.append(skip);p.append(actions);
   }
@@ -487,10 +539,13 @@ window.RSSL_CONFIG = {
     const key=questions[step].key;
     if(ACQUISITION_V2_ACTIVE && key==='visit_type'){
       // Backtracking across branches must never leave stale answers behind.
-      for(const k of ['experience','improvement','choice_reason','customer_context']) delete answers[k];
+      for(const k of ['experience','improvement','choice_reason','customer_context','travel_mode','travel_time']) delete answers[k];
       questions=value==='repeat'?returningQuestions:acquisitionQuestions;
     }
-    if(ACQUISITION_V2_ACTIVE && key==='discovery_source'){
+    if(questions[step].kind==='travel'){
+      answers.travel_mode=null;
+      answers.travel_time=null;
+    }else if(ACQUISITION_V2_ACTIVE && key==='discovery_source'){
       // Legacy discovery_source constraint and historical Google series remain intact.
       answers.discovery_source=(value==='host_referral'||value==='apple_maps')?'other':value;
       answers.discovery_detail=(value==='host_referral'||value==='apple_maps'||value==='other')?value:null;
@@ -503,16 +558,39 @@ window.RSSL_CONFIG = {
   function uuid(){if(self.crypto&&crypto.randomUUID)return crypto.randomUUID();throw new Error('Secure context required for new submissions');}
   function loadQueue(){try{const x=JSON.parse(localStorage.getItem(QUEUE_KEY)||'[]');return Array.isArray(x)?x:[]}catch{return []}}
   function saveQueue(q){localStorage.setItem(QUEUE_KEY,JSON.stringify(q));}
-  async function send(payload){
+  async function postSurvey(body){
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),12000);
     try {
-      const res=await fetch(ENDPOINT,{method:'POST',mode:'cors',cache:'no-store',signal:controller.signal,headers:{'x-rssl-kiosk':cfg.kioskId,'Content-Type':'application/json'},body:JSON.stringify(payload)});
-      if(res.ok)return true;
-      const message=await res.text().catch(()=>'');
-      if(res.status===409 && /23505|duplicate key|unique constraint/i.test(message))return true;
-      throw new Error(`Submission failed (${res.status}): ${message.substring(0,250)}`);
+      const res=await fetch(ENDPOINT,{method:'POST',mode:'cors',cache:'no-store',signal:controller.signal,headers:{'x-rssl-kiosk':cfg.kioskId,'Content-Type':'application/json'},body:JSON.stringify(body)});
+      const message=res.ok?'':await res.text().catch(()=>'');
+      return {ok:res.ok,status:res.status,message};
     } finally { clearTimeout(timeout); }
+  }
+  function accepted(result){
+    return result.ok || (result.status===409 && /23505|duplicate key|unique constraint/i.test(result.message));
+  }
+  function travelNotReady(result){
+    const message=result.message||'';
+    if(/travel_mode|travel_time/.test(message))return true;
+    if(/survey_version/.test(message) && /check|constraint|invalid/.test(message))return true;
+    if(/column .* does not exist|could not find|schema cache|PGRST204/i.test(message))return true;
+    return (result.status===400 || result.status===422) && message==='';
+  }
+  async function send(payload){
+    const first=await postSurvey(payload);
+    if(accepted(first))return true;
+    const hasNew=Object.prototype.hasOwnProperty.call(payload,'travel_mode') || payload.survey_version===3;
+    if(hasNew && travelNotReady(first)){
+      const legacy=Object.assign({},payload);
+      delete legacy.travel_mode;
+      delete legacy.travel_time;
+      if(legacy.survey_version===3)legacy.survey_version=2;
+      const second=await postSurvey(legacy);
+      if(accepted(second))return true;
+      throw new Error(`Submission failed (${second.status}): ${second.message.substring(0,250)}`);
+    }
+    throw new Error(`Submission failed (${first.status}): ${first.message.substring(0,250)}`);
   }
   let syncing=false;
   async function flush(){if(!live||syncing||!navigator.onLine)return;syncing=true;try{
@@ -530,7 +608,7 @@ window.RSSL_CONFIG = {
     if(!Object.values(snapshot).some(v=>v!==null && v!==undefined)){result='empty';}
     else if(live){try{const payload={submission_id:uuid(),answered_at:new Date().toISOString(),visit_type:snapshot.visit_type??null,discovery_source:snapshot.discovery_source??null,google_today:snapshot.google_today??null,experience:snapshot.experience??null,improvement:snapshot.improvement??null};
       if(ACQUISITION_V2_ACTIVE){
-        Object.assign(payload,{choice_reason:snapshot.choice_reason??null,customer_context:snapshot.customer_context??null,discovery_detail:snapshot.discovery_detail??null,survey_language:language,survey_version:2});
+        Object.assign(payload,{choice_reason:snapshot.choice_reason??null,customer_context:snapshot.customer_context??null,discovery_detail:snapshot.discovery_detail??null,survey_language:language,survey_version:3,travel_mode:snapshot.travel_mode??null,travel_time:snapshot.travel_time??null});
       }
       const pending=loadQueue();pending.push(payload);saveQueue(pending);result='queued';
       if(navigator.onLine){await flush();result=loadQueue().some(a=>a.submission_id===payload.submission_id)?'queued':'saved';}
