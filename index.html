@@ -1061,6 +1061,33 @@
             transition-duration: 0.01ms !important;
         }
     }
+
+/* Alternative homepage: clear service choices */
+.hero {min-height:auto;padding:110px 24px 64px;}
+.hero-content {width:100%;max-width:1040px;padding:0;animation:none;}
+.hero-content > img {display:block;width:90px!important;height:90px!important;margin:0 auto 18px!important;}
+.hero-tag {margin-bottom:18px;font-size:.68rem;}
+.hero h1 {font-size:58px;margin-bottom:16px;}
+.hero p.hero-lead {max-width:650px;font-size:1.1rem;margin-bottom:16px;color:#c5d8df;}
+.hero p.hero-address {margin-bottom:20px;}
+.hero-actions {margin-bottom:34px;}
+.service-heading {font-family:'Playfair Display',serif;color:white;font-size:30px;margin-bottom:20px;}
+.service-options {display:grid;grid-template-columns:1fr 1fr;gap:20px;text-align:left;}
+.service-card {background:#fff;border-radius:20px;padding:28px 30px;display:flex;flex-direction:column;color:#163b52;border:2px solid transparent;}
+.service-card.fold {background:#dff3ee;border-color:#7ccab7;}
+.service-label {font-size:11px;letter-spacing:1.8px;font-weight:700;text-transform:uppercase;color:#527183;margin-bottom:12px;}
+.fold .service-label {color:#236857;}
+.coming-soon-banner {background:#ffd166;color:#332400;font-size:30px;font-weight:800;letter-spacing:2px;text-align:center;padding:16px 10px;margin:-28px -30px 24px;border-radius:17px 17px 0 0;border-bottom:2px solid #d6a83e;}
+@media(max-width:768px){.coming-soon-banner{margin:-24px -24px 22px;font-size:27px;}}
+.service-card h3 {font-family:'Playfair Display',serif;font-size:30px;line-height:1.2;margin-bottom:12px;}
+.hero .service-card p {color:#456170;font-size:15px;line-height:1.65;font-weight:400;max-width:none;margin:0 0 18px;}
+.service-price {font-size:23px;font-weight:700;margin-bottom:7px;}
+.service-detail {font-size:13px;color:#456170;line-height:1.7;margin-bottom:20px;}
+.service-link {display:block;text-align:center;text-decoration:none;border:1px solid #b9cdd6;border-radius:10px;padding:14px;font-size:14px;font-weight:700;color:#163b52;margin-top:auto;}
+.fold .service-link {background:#165b4b;border-color:#165b4b;color:white;}
+.scroll-indicator {display:none;}.nav-logo {text-decoration:none;}.hamburger {background:transparent;border:0;}
+@media(max-width:768px){.hero {padding:94px 20px 100px;}.hero h1 {font-size:43px;}.hero-content>img {width:76px!important;height:76px!important;}.hero-tag{font-size:9px;letter-spacing:1.4px;}.service-options{grid-template-columns:1fr;gap:16px;}.service-card{padding:24px;}.service-card h3{font-size:27px;}.service-heading{font-size:26px;}.hero .hero-lead{font-size:16px;}.hero-actions{margin-bottom:28px;}}
+
 </style>
 <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
 <script type="application/ld+json">
@@ -1117,19 +1144,34 @@
         <img src="IMG_7178.jpeg" alt="Reservoir St Self Service Laundry" style="width:140px; height:140px; border-radius:50%; margin-bottom:28px; box-shadow: 0 8px 30px rgba(0,0,0,0.3); border: 3px solid rgba(255,255,255,0.15);">
         <div class="hero-tag">Reservoir St Self Service Laundry • Surry Hills</div>
         <h1>Fresh &amp; <em>Clean</em>,<br>Every Time</h1>
-        <p class="hero-lead">Self-service wash and dry in the heart of Surry Hills. Simple, affordable, and always ready when you are. Free WiFi available.</p>
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-bottom:28px;">
-            <span style="padding:8px 18px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:100px; font-size:0.8rem; color:rgba(255,255,255,0.7);">多语言使用说明 · 适合国际旅客</span>
-            <span style="padding:8px 18px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:100px; font-size:0.8rem; color:rgba(255,255,255,0.7);">多言語対応 · 海外からのお客様歓迎</span>
-            <span style="padding:8px 18px; background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.12); border-radius:100px; font-size:0.8rem; color:rgba(255,255,255,0.7);">다국어 안내 · 외국인 방문자 환영</span>
-        </div>
+        <p class="hero-lead">Do your own laundry, or let us do it for you.<br>Two simple ways to get fresh, clean clothes in Surry Hills.</p>
         <p class="hero-address">67A Reservoir Street, Surry Hills NSW 2010</p>
         <div class="hero-actions">
             <a href="https://maps.app.goo.gl/hxygq5tBSLVebkU29?g_st=com.google.maps.preview.copy" class="hero-cta" target="_blank" rel="noopener noreferrer" data-track="get_directions">
                 Get Directions
                 <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
             </a>
-            <a href="wash-fold/" class="hero-secondary">Explore wash &amp; fold →</a>
+
+        </div>
+        <h2 class="service-heading">Choose how you do laundry</h2>
+        <div class="service-options">
+            <article class="service-card">
+                <div class="service-label">Do it yourself · walk in</div>
+                <h3>Self-service laundry</h3>
+                <p>Use our washers and dryers at your own pace. No booking needed—just bring your laundry.</p>
+                <div class="service-price">$8 wash · $8 dry</div>
+                <div class="service-detail">Open every day · Contactless payment<br>Free WiFi while you wait</div>
+                <a class="service-link" href="#instructions">See how self-service works →</a>
+            </article>
+            <article class="service-card fold">
+                <div class="coming-soon-banner">COMING SOON</div>
+                <div class="service-label">We do it for you</div>
+                <h3>We wash, dry &amp; fold</h3>
+                <p>Leave your laundry with us. We’ll wash it, dry it and fold it—ready for you to collect.</p>
+                <div class="service-price">$8 per kg</div>
+                <div class="service-detail">5 kg / $40 minimum · Monday–Saturday<br>Drop before 10am · Collect after 3pm, once ready</div>
+                <a class="service-link" href="https://www.reservoirlaundry.com.au/wash-fold/">Explore wash &amp; fold →</a>
+            </article>
         </div>
     </div>
     <div class="scroll-indicator" aria-hidden="true">
@@ -1602,8 +1644,10 @@
         document.head.appendChild(s);
     })();
 </script>
-<script src="/google-tag-config.js"></script>
 
+
+<script src="/google-tag-config.js"></script>
 </body>
 </html>
+
 
