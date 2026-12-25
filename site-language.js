@@ -45,8 +45,8 @@ const english = {
   "wash3": "3. Add washing powder in the drawer labelled MAYTAG.",
   "wash4": "4. Press the green button to start.",
   "dryer": "Dryer",
-  "dry1": "1. Select Heavy Duty, Normal or Delicate. Use Heavy Duty for towels.",
-  "dry2": "2. Close the door to start. Open the door to stop at any time; reselect the drying cycle to restart.",
+  "dry1": "2. Select Heavy Duty, Normal or Delicate. Use Heavy Duty for towels.",
+  "dry2": "3. Close the door to start. Open the door to stop at any time; reselect the drying cycle to restart.",
   "tap": "Contactless payment · Tap to pay at the machines",
   "fair": "Simple, fair pricing",
   "fairText": "No hidden fees or subscriptions. Straightforward prices for washing and drying.",
@@ -139,7 +139,7 @@ function render(){
 async function setLanguage(code){
  if(!supported.includes(code))code='en'; const version=++request;
  try{
-  if(!cache[code]){const r=await fetch('/i18n/'+code+'.json');if(!r.ok)throw Error('Language unavailable');cache[code]=await r.json();}
+  if(!cache[code]){const r=await fetch('/i18n/'+code+'.json?v=20261225-dryer-payment');if(!r.ok)throw Error('Language unavailable');cache[code]=await r.json();}
   if(version!==request)return;
   current=code;pack=cache[code];render();
   try{localStorage.setItem('rssl-language',code);}catch{}
