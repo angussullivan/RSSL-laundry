@@ -88,7 +88,7 @@
   "areaPolicy": "Gunakan area pada konfirmasi Anda. Pelanggan lain dapat mengaksesnya; bukan loker terkunci atau serah terima dengan petugas. Beri nomor reservasi pada semua tas dan ambil hanya pesanan sendiri. Hubungi kami jika ingin mengatur serah terima langsung.",
   "faqLate": "Bagaimana jika terlambat?",
   "latePolicy": "Antar sebelum 10.00 pada hari reservasi. Jika terlambat, kirim SMS sebelum meninggalkan tas untuk mengatur hari berikutnya yang tersedia. Layanan cuci-lipat tutup Minggu; jam laundry mandiri tidak berubah.",
-  "testNotice": "Hanya uji coba: tanggal dan slot adalah contoh. Tidak ada reservasi atau pembayaran yang dibuat. Jangan mengantar cucian dahulu.",
+  "testNotice": "Hanya uji coba: tanggal dan slot adalah contoh. Tidak ada reservasi atau pembayaran yang dibuat. Jangan mengantar cucian dahulu. Pengiriman formulir hanya mengirim email uji coba kepada pemilik laundry.",
   "day": "Hari cucian",
   "chooseDay": "Pilih hari",
   "weight": "Perkiraan berat (kg)",
@@ -105,7 +105,7 @@
   "shared": "Saya memahami pelanggan lain dapat mengakses area tas. Setiap tas akan saya beri nomor reservasi.",
   "total": "Perkiraan total",
   "finalPrice": "AUD · Harga akhir dikonfirmasi setelah ditimbang",
-  "testButton": "Uji ringkasan reservasi — tanpa pembayaran",
+  "testButton": "Kirim email uji coba",
   "noPayment": "Hanya uji coba. Tidak ada biaya yang ditagihkan.",
   "unavailable": "Tidak tersedia",
   "spots": "{n} slot uji coba",
@@ -125,5 +125,8 @@
   "washTitle4": "Tekan tombol hijau",
   "dryTitle2": "Pilih siklus pengeringan",
   "dryTitle3": "Tutup pintu untuk memulai",
-  "foldNav": "Cuci dan lipat"
+  "foldNav": "Cuci dan lipat",
+  "testAlertQueued": "Email uji coba masuk antrean untuk pemilik laundry. Tunggu beberapa menit. Referensi: {ref}.",
+  "testAlertSending": "Mengirim pemberitahuan uji coba…",
+  "testAlertError": "Email uji coba tidak dapat dimasukkan ke antrean. Coba lagi nanti."
 }

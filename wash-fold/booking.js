@@ -7,7 +7,7 @@
   let busy = false, requestId = crypto.randomUUID(), previousPayload = '';
   const locale=()=>window.SiteI18n?.language==='en'?'en-AU':(window.SiteI18n?.language||'en-AU');
   const tr=(key,values={})=>window.SiteI18n?.t(key,values)||key;
-  let shownDates=[],lastPreview=null;
+  let shownDates=[],lastPreview=null,lastTestAlert=null;
   const money = cents => new Intl.NumberFormat(locale(),{style:'currency',currency:'AUD'}).format(cents/100);
   function quote(){
     const kg = Number($('weight').value);
@@ -48,7 +48,20 @@
     e.preventDefault();if(busy||(!cfg.enabled&&!preview))return;
     if(!$('booking-form').reportValidity())return;
     const payload=Object.fromEntries(new FormData(e.target));payload.estimated_kg=Number(payload.estimated_kg);payload.accepted_terms=true;
-    if(preview){lastPreview=payload;renderSummary();$('result').focus();return;}
+    if(preview){
+      if(!cfg.testAlertsEnabled){lastPreview=payload;renderSummary();$('result').focus();return;}
+      const serial=JSON.stringify(payload);
+      if(previousPayload&&previousPayload!==serial)requestId=crypto.randomUUID();
+      previousPayload=serial;
+      busy=true;$('checkout').disabled=true;$('result').className='';$('result').textContent=tr('testAlertSending');
+      try{
+        const receipt=await api('test_alert',{...payload,request_id:requestId});
+        lastPreview=payload;lastTestAlert=receipt;renderSummary();
+      }catch{
+        lastPreview=null;lastTestAlert=null;$('result').className='error';$('result').textContent=tr('testAlertError');
+      }finally{busy=false;$('checkout').disabled=false;$('result').focus();}
+      return;
+    }
     const serial=JSON.stringify(payload);if(previousPayload&&previousPayload!==serial)requestId=crypto.randomUUID();previousPayload=serial;
     if(cfg.mode==='production'&&!humanToken){$('result').textContent='Please complete the verification before continuing.';return;}
     busy=true;$('checkout').disabled=true;$('result').textContent='Reserving your day and opening secure checkout…';
@@ -72,7 +85,7 @@
   }
   function renderSummary(){if(!lastPreview)return;const p=lastPreview;
     const date=new Intl.DateTimeFormat(locale(),{dateStyle:'medium',timeZone:'UTC'}).format(new Date(p.service_date+'T12:00:00Z'));
-    $('result').textContent=tr('summary',{date,kg:p.estimated_kg,detergent:tr(p.detergent),price:money(Math.max(4000,Math.round(p.estimated_kg*10)*80)+(p.detergent==='standard'?0:300))});
+    $('result').textContent=tr('summary',{date,kg:p.estimated_kg,detergent:tr(p.detergent),price:money(Math.max(4000,Math.round(p.estimated_kg*10)*80)+(p.detergent==='standard'?0:300))})+(lastTestAlert?' '+tr('testAlertQueued',{ref:lastTestAlert.reference}):'');
   }
   window.addEventListener('site-language-change',()=>{quote();renderDates();renderSummary();});
   quote();loadDates();

@@ -88,7 +88,7 @@
   "areaPolicy": "Na área indicada na confirmação. Outros clientes têm acesso; não é um armário trancado nem uma entrega com funcionário. Identifique todas as sacolas com sua referência e retire apenas seu pedido. Contate-nos para combinar uma entrega pessoal, se preferir.",
   "faqLate": "E se eu me atrasar?",
   "latePolicy": "Entregue antes das 10h no dia reservado. Se atrasar, envie um SMS antes de deixar a sacola para combinar o próximo dia disponível. Lavagem e dobra fecha aos domingos; o horário do self-service não muda.",
-  "testNotice": "Apenas teste: datas e vagas são ilustrativas. Nenhuma reserva ou pagamento será realizado. Ainda não deixe roupas no local.",
+  "testNotice": "Apenas teste: datas e vagas são ilustrativas. Nenhuma reserva ou pagamento será realizado. Ainda não deixe roupas no local. O formulário envia um email de teste somente ao proprietário da lavanderia.",
   "day": "Dia da lavagem",
   "chooseDay": "Escolha um dia",
   "weight": "Peso estimado (kg)",
@@ -105,7 +105,7 @@
   "shared": "Entendo que outros clientes têm acesso à área das sacolas. Identificarei cada sacola com a referência da reserva.",
   "total": "Total estimado",
   "finalPrice": "AUD · Preço final confirmado após pesagem",
-  "testButton": "Testar resumo da reserva — sem pagamento",
+  "testButton": "Enviar alerta de teste por email",
   "noPayment": "Apenas teste. Nenhum valor será cobrado.",
   "unavailable": "Indisponível",
   "spots": "{n} vagas de teste",
@@ -125,5 +125,8 @@
   "washTitle4": "Pressione o botão verde",
   "dryTitle2": "Escolha o ciclo de secagem",
   "dryTitle3": "Feche a porta para começar",
-  "foldNav": "Lavar e dobrar"
+  "foldNav": "Lavar e dobrar",
+  "testAlertQueued": "Email de teste na fila para o proprietário. Aguarde alguns minutos. Referência: {ref}.",
+  "testAlertSending": "Enviando alerta de teste…",
+  "testAlertError": "Não foi possível colocar o email de teste na fila. Tente novamente mais tarde."
 }

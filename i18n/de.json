@@ -88,7 +88,7 @@
   "areaPolicy": "Im Bereich aus Ihrer Bestätigung. Andere Kunden haben Zugang; es ist kein verschlossenes Fach oder betreuter Übergabepunkt. Kennzeichnen Sie jeden Beutel mit Ihrer Referenz und nehmen Sie nur Ihren Auftrag mit. Kontaktieren Sie uns für eine persönliche Übergabe.",
   "faqLate": "Was passiert bei Verspätung?",
   "latePolicy": "Abgabe vor 10 Uhr am gebuchten Tag. Bei Verspätung senden Sie vor der Abgabe eine SMS, damit wir den nächsten verfügbaren Tag vereinbaren. Wasch- und Faltservice sonntags geschlossen; Selbstbedienungszeiten unverändert.",
-  "testNotice": "Nur Test: Termine und Plätze sind beispielhaft. Es erfolgt keine Buchung oder Zahlung. Bitte noch keine Wäsche abgeben.",
+  "testNotice": "Nur Test: Termine und Plätze sind beispielhaft. Es erfolgt keine Buchung oder Zahlung. Bitte noch keine Wäsche abgeben. Das Formular sendet eine Test-E-Mail nur an den Inhaber.",
   "day": "Waschtag",
   "chooseDay": "Tag auswählen",
   "weight": "Geschätztes Gewicht (kg)",
@@ -105,7 +105,7 @@
   "shared": "Mir ist bekannt, dass andere Kunden Zugang zum Beutelbereich haben. Ich kennzeichne jeden Beutel mit meiner Buchungsnummer.",
   "total": "Geschätzter Gesamtbetrag",
   "finalPrice": "AUD · Endpreis nach dem Wiegen bestätigt",
-  "testButton": "Buchungsübersicht testen — ohne Zahlung",
+  "testButton": "Test-E-Mail senden",
   "noPayment": "Nur Test. Es wird nichts abgebucht.",
   "unavailable": "Nicht verfügbar",
   "spots": "{n} Testplätze",
@@ -125,5 +125,8 @@
   "washTitle4": "Grünen Knopf drücken",
   "dryTitle2": "Trockenprogramm wählen",
   "dryTitle3": "Zum Starten die Tür schließen",
-  "foldNav": "Waschen & Falten"
+  "foldNav": "Waschen & Falten",
+  "testAlertQueued": "Test-E-Mail für den Inhaber vorgemerkt. Bitte einige Minuten warten. Referenz: {ref}.",
+  "testAlertSending": "Testbenachrichtigung wird gesendet…",
+  "testAlertError": "Die Test-E-Mail konnte nicht vorgemerkt werden. Bitte später erneut versuchen."
 }

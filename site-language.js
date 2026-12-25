@@ -1,12 +1,6 @@
 (() => {
 'use strict';
 const english = {
-"foldNav":"Wash and fold",
-"dryTitle2":"Choose your drying cycle","dryTitle3":"Close the door to start",
-"washTitle1":"Tap to pay",
-"washTitle2":"Choose your wash cycle",
-"washTitle3":"Add washing powder",
-"washTitle4":"Press the green button",
   "about": "About",
   "how": "How to use",
   "pricing": "Pricing",
@@ -96,7 +90,7 @@ const english = {
   "areaPolicy": "Use the designated area in your confirmation. Other customers can access it; it is not a locked locker or staffed handover. Label every bag with your reference and collect only your own order. Contact us to arrange a handover if preferred.",
   "faqLate": "What if I’m running late?",
   "latePolicy": "Drop off before 10am on your booked day. If late, text before leaving your bag to arrange the next available service day. Wash-and-fold is closed Sundays; self-service hours are unchanged.",
-  "testNotice": "Test only: dates and spaces are illustrative. No booking or payment will be made. Please do not drop off laundry yet.",
+  "testNotice": "Test only: dates and spaces are illustrative. No booking or payment will be made. Please do not drop off laundry yet. Submitting sends a test email to the laundry owner only.",
   "day": "Laundry day",
   "chooseDay": "Choose a day",
   "weight": "Estimated weight (kg)",
@@ -113,7 +107,7 @@ const english = {
   "shared": "I understand other customers can access the bag area. I will label every bag with my booking reference.",
   "total": "Estimated total",
   "finalPrice": "AUD · Final price confirmed after weighing",
-  "testButton": "Test booking summary — no payment",
+  "testButton": "Send test email alert",
   "noPayment": "Testing only. No payment will be taken.",
   "unavailable": "Unavailable",
   "spots": "{n} test spaces",
@@ -126,7 +120,17 @@ const english = {
   "photoInside": "Inside the laundry",
   "photoVending": "Laundry powder and snack vending machines",
   "chartHour": "Busyness by hour of day",
-  "chartDay": "Busyness by day of week"
+  "chartDay": "Busyness by day of week",
+  "washTitle1": "Tap to pay",
+  "washTitle2": "Choose your wash cycle",
+  "washTitle3": "Add washing powder",
+  "washTitle4": "Press the green button",
+  "dryTitle2": "Choose your drying cycle",
+  "dryTitle3": "Close the door to start",
+  "foldNav": "Wash and fold",
+  "testAlertQueued": "Test email queued for the laundry owner. Allow a few minutes. Reference: {ref}.",
+  "testAlertSending": "Sending test alert…",
+  "testAlertError": "The test email could not be queued. Please try again later."
 };
 const supported = ['en','zh-CN','zh-TW','ja','ko','hi','id','es','fr','pt-BR','de','ar'];
 const cache={en:english}; let current='en',pack=english,request=0;
@@ -145,7 +149,7 @@ function render(){
 async function setLanguage(code){
  if(!supported.includes(code))code='en'; const version=++request;
  try{
-  if(!cache[code]){const r=await fetch('/i18n/'+code+'.json?v=20261225-fold-nav');if(!r.ok)throw Error('Language unavailable');cache[code]=await r.json();}
+  if(!cache[code]){const r=await fetch('/i18n/'+code+'.json?v=20261225-email-test');if(!r.ok)throw Error('Language unavailable');cache[code]=await r.json();}
   if(version!==request)return;
   current=code;pack=cache[code];render();
   try{localStorage.setItem('rssl-language',code);}catch{}

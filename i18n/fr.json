@@ -88,7 +88,7 @@
   "areaPolicy": "Dans la zone indiquée sur votre confirmation. Elle est accessible aux autres clients : ce n’est ni un casier verrouillé ni une remise en main propre. Étiquetez chaque sac avec votre référence et récupérez uniquement votre commande. Contactez-nous pour convenir d’une remise en main propre si souhaité.",
   "faqLate": "Et si je suis en retard ?",
   "latePolicy": "Déposez avant 10 h le jour réservé. En cas de retard, envoyez un SMS avant de laisser le sac afin de convenir du prochain jour disponible. Le service lavage et pliage ferme le dimanche ; les horaires du libre-service restent inchangés.",
-  "testNotice": "Test uniquement : dates et places indicatives. Aucune réservation ni aucun paiement ne sera effectué. Ne déposez pas encore de linge.",
+  "testNotice": "Test uniquement : dates et places indicatives. Aucune réservation ni aucun paiement ne sera effectué. Ne déposez pas encore de linge. L’envoi du formulaire adresse un email de test uniquement au propriétaire.",
   "day": "Jour du lavage",
   "chooseDay": "Choisissez un jour",
   "weight": "Poids estimé (kg)",
@@ -105,7 +105,7 @@
   "shared": "Je comprends que d’autres clients peuvent accéder à la zone des sacs. J’étiquetterai chaque sac avec ma référence.",
   "total": "Total estimé",
   "finalPrice": "AUD · Prix final confirmé après pesée",
-  "testButton": "Tester le récapitulatif — sans paiement",
+  "testButton": "Envoyer un email de test",
   "noPayment": "Test uniquement. Aucun paiement ne sera prélevé.",
   "unavailable": "Indisponible",
   "spots": "{n} places de test",
@@ -125,5 +125,8 @@
   "washTitle4": "Appuyez sur le bouton vert",
   "dryTitle2": "Choisissez le cycle de séchage",
   "dryTitle3": "Fermez la porte pour démarrer",
-  "foldNav": "Lavage et pliage"
+  "foldNav": "Lavage et pliage",
+  "testAlertQueued": "Email de test en attente pour le propriétaire. Patientez quelques minutes. Référence : {ref}.",
+  "testAlertSending": "Envoi du test…",
+  "testAlertError": "Impossible de mettre l’email de test en attente. Réessayez plus tard."
 }

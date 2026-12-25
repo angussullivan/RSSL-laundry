@@ -88,7 +88,7 @@
   "areaPolicy": "Usa la zona indicada en la confirmación. Otros clientes pueden acceder: no es una taquilla cerrada ni una entrega atendida. Etiqueta cada bolsa con tu referencia y recoge solo tu pedido. Contáctanos si prefieres acordar una entrega personal.",
   "faqLate": "¿Y si llego tarde?",
   "latePolicy": "Entrega antes de las 10:00 del día reservado. Si te retrasas, envíanos un SMS antes de dejar la bolsa para acordar el siguiente día disponible. Lavado y doblado cierra los domingos; el autoservicio mantiene su horario.",
-  "testNotice": "Solo prueba: fechas y plazas ilustrativas. No se creará ninguna reserva ni se realizará ningún pago. No dejes ropa todavía.",
+  "testNotice": "Solo prueba: fechas y plazas ilustrativas. No se creará ninguna reserva ni se realizará ningún pago. No dejes ropa todavía. Al enviar, solo se manda un email de prueba al propietario de la lavandería.",
   "day": "Día del lavado",
   "chooseDay": "Elige un día",
   "weight": "Peso estimado (kg)",
@@ -105,7 +105,7 @@
   "shared": "Entiendo que otros clientes pueden acceder a la zona de bolsas. Etiquetaré cada bolsa con mi referencia de reserva.",
   "total": "Total estimado",
   "finalPrice": "AUD · Precio final confirmado tras pesar",
-  "testButton": "Probar resumen de reserva — sin pago",
+  "testButton": "Enviar aviso de prueba por email",
   "noPayment": "Solo prueba. No se cobrará nada.",
   "unavailable": "No disponible",
   "spots": "{n} plazas de prueba",
@@ -125,5 +125,8 @@
   "washTitle4": "Pulsa el botón verde",
   "dryTitle2": "Elige el ciclo de secado",
   "dryTitle3": "Cierra la puerta para comenzar",
-  "foldNav": "Lavado y doblado"
+  "foldNav": "Lavado y doblado",
+  "testAlertQueued": "Email de prueba en cola para el propietario. Espera unos minutos. Referencia: {ref}.",
+  "testAlertSending": "Enviando aviso de prueba…",
+  "testAlertError": "No se pudo poner el email de prueba en cola. Inténtalo más tarde."
 }
