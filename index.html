@@ -1140,7 +1140,19 @@ footer{border-top:1px solid #dce4e3}
   "paymentAccepted": "Contactless card"
 }
 </script>
-<link href="/site-language.css?v=20261225-washer-cards" rel="stylesheet"/><script defer="True" src="/site-language.js?v=20261225-washer-cards"></script></head>
+<link href="/site-language.css?v=20261225-washer-cards" rel="stylesheet"/><script defer="True" src="/site-language.js?v=20261225-washer-cards"></script><style>
+/* Compact busy-time charts; open either image for full detail. */
+.compact-busy{margin-top:20px;padding:18px}
+.compact-busy h4{margin-bottom:6px}
+.compact-busy>p{font-size:.9rem;color:var(--text-light);margin:0 0 12px}
+.busy-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.busy-chart{display:block;min-width:0;text-align:center;text-decoration:none;color:var(--text);cursor:zoom-in}
+.busy-chart span{display:block;font-size:.8rem;font-weight:600;line-height:1.4;margin-bottom:6px}
+.busy-chart img{display:block;width:100%;height:auto;border-radius:8px;border:1px solid #dde3db}
+.busy-chart:focus-visible{outline:3px solid #326c60;outline-offset:4px;border-radius:8px}
+@media(max-width:600px){.busy-charts{grid-template-columns:minmax(0,1fr);gap:14px}.busy-chart{width:100%;max-width:260px;justify-self:center}.compact-busy{padding:16px;margin-top:16px}}
+</style>
+</head>
 <body>
 <!-- Navigation -->
 <nav aria-label="Main navigation" class="site-nav" id="navbar"><div class="nav-inner"><a aria-label="Reservoir St Laundry" class="nav-logo" href="/"><img alt="" height="40" src="/IMG_7178.jpeg" width="40"/>Reservoir St <span>Laundry</span></a><ul class="nav-links" id="navLinks"><li><a data-i18n="about" href="/#about">About</a></li><li><a data-i18n="how" href="/#instructions">How to use</a></li><li><a data-i18n="pricing" href="/#pricing">Pricing</a></li><li><a data-i18n="contact" href="/#contact">Contact</a></li></ul><div class="nav-controls"><label class="language-switch"><span data-i18n="language">Language</span><select aria-label="Language" dir="auto" id="site-language"><option lang="en" value="en">English</option><option lang="zh-CN" value="zh-CN">简体中文</option><option lang="zh-TW" value="zh-TW">繁體中文</option><option lang="ja" value="ja">日本語</option><option lang="ko" value="ko">한국어</option><option lang="hi" value="hi">हिन्दी</option><option lang="id" value="id">Bahasa Indonesia</option><option lang="es" value="es">Español</option><option lang="fr" value="fr">Français</option><option lang="pt-BR" value="pt-BR">Português</option><option lang="de" value="de">Deutsch</option><option lang="ar" value="ar">العربية</option></select></label><button aria-controls="navLinks" aria-expanded="false" class="hamburger" id="hamburger" type="button"><span data-i18n="menu">Menu</span></button></div></div></nav>
@@ -1254,12 +1266,12 @@ footer{border-top:1px solid #dce4e3}
 <p style="font-size:0.72rem;color:#aaa;margin-top:8px;text-align:center">Live feed — refreshes automatically</p>
 </div>
 <!-- Busy times placeholder -->
-<div class="busy-times-box reveal">
+<div class="busy-times-box reveal compact-busy" id="busy-times">
 <h4 data-i18n="busy">Busy times</h4>
-<p data-i18n="busyText" style="font-size:0.9rem; color:var(--text-light); margin-bottom:16px;">Check these charts to plan your visit and avoid queues.</p>
-<div style="display:flex; flex-direction:column; gap:16px;">
-<img alt="Busyness by hour of day" data-i18n-alt="chartHour" loading="lazy" src="IMG_7180.jpeg" style="width:100%; border-radius:12px; border:1px solid rgba(27,73,101,0.08);"/>
-<img alt="Busyness by day of week" data-i18n-alt="chartDay" loading="lazy" src="IMG_7179.jpeg" style="width:100%; border-radius:12px; border:1px solid rgba(27,73,101,0.08);"/>
+<p data-i18n="busyText">Check these charts to plan your visit and avoid queues.</p>
+<div class="busy-charts">
+<a class="busy-chart" href="/IMG_7180.jpeg" target="_blank" rel="noopener noreferrer"><span data-i18n="chartHour">Busyness by hour of day</span><img alt="Busyness by hour of day" data-i18n-alt="chartHour" loading="lazy" src="IMG_7180.jpeg"/></a>
+<a class="busy-chart" href="/IMG_7179.jpeg" target="_blank" rel="noopener noreferrer"><span data-i18n="chartDay">Busyness by day of week</span><img alt="Busyness by day of week" data-i18n-alt="chartDay" loading="lazy" src="IMG_7179.jpeg"/></a>
 </div>
 </div>
 </div>
