@@ -1,0 +1,64 @@
+/* No personal details or card data are persisted in browser storage. */
+(() => {
+  const cfg = window.WASH_FOLD_CONFIG || {enabled:false};
+  const preview = new URLSearchParams(location.search).get('preview') === '1';
+  const $ = id => document.getElementById(id);
+  let humanToken = '';
+  let busy = false, requestId = crypto.randomUUID(), previousPayload = '';
+  const money = cents => new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'}).format(cents/100);
+  function quote(){
+    const kg = Number($('weight').value);
+    const cents = Math.max(4000, Math.round(kg*10)*80) + ($('detergent').value==='standard'?0:300);
+    $('total').textContent = Number.isFinite(cents) && kg>0 ? money(cents) : '—';
+    return cents;
+  }
+  $('weight').addEventListener('input',quote); $('detergent').addEventListener('change',quote);
+  function previewDates(){
+    const parts = new Intl.DateTimeFormat('en-CA',{timeZone:'Australia/Sydney',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
+    const p = Object.fromEntries(parts.map(p=>[p.type,p.value]));
+    const start = new Date(`${p.year}-${p.month}-${p.day}T12:00:00Z`);
+    return Array.from({length:28},(_,i)=>{
+      const d=new Date(start);d.setUTCDate(d.getUTCDate()+i);
+      return {date:d.toISOString().slice(0,10),available:d.getUTCDay()!==0&&(i!==0||Number(p.hour)<10)?2:0};
+    });
+  }
+  async function api(action,body){
+    const response=await fetch(cfg.apiUrl,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,...body})});
+    const data=await response.json();if(!response.ok)throw new Error(data.error||'We could not complete that request. Please try again.');return data;
+  }
+  function loadHumanCheck(){
+    if(preview||!cfg.enabled||cfg.mode!=='production')return;
+    if(!cfg.turnstileSiteKey){$('checkout').disabled=true;$('service-message').textContent='Online bookings are not ready yet.';return;}
+    const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.onload=()=>window.turnstile.render('#human-check',{sitekey:cfg.turnstileSiteKey,callback:token=>{humanToken=token;},'expired-callback':()=>{humanToken='';}});document.head.append(script);
+  }
+  async function loadDates(){
+    if(!cfg.enabled&&!preview){$('service-message').textContent='Wash & fold is coming soon. Explore your price below; online bookings are not open yet.';return;}
+    try{
+      const dates=preview?previewDates():(await api('availability',{})).dates;
+      $('service-date').replaceChildren(new Option('Choose a day',''));
+      for(const d of dates){
+        const label=new Intl.DateTimeFormat('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d.date+'T12:00:00Z'));
+        const option=new Option(`${label} · ${d.available?d.available+' spots':'Unavailable'}`,d.date);option.disabled=!d.available;$('service-date').add(option);
+      }
+      $('service-message').textContent=preview?'Design preview — availability is illustrative. No booking or payment will be made.':cfg.mode==='sandbox'?'Test checkout — use CBA test cards only. No real bookings.':'Two bookings per day. Reserve your preferred day below.';
+      $('checkout').textContent=preview?'Preview booking summary':'Continue to secure payment';$('checkout').disabled=false;loadHumanCheck();
+    }catch(e){$('service-message').textContent='Online booking is temporarily unavailable. Please try again later or text us.';}
+  }
+  $('booking-form').addEventListener('submit',async e=>{
+    e.preventDefault();if(busy||(!cfg.enabled&&!preview))return;
+    if(!$('booking-form').reportValidity())return;
+    const payload=Object.fromEntries(new FormData(e.target));payload.estimated_kg=Number(payload.estimated_kg);payload.accepted_terms=true;
+    if(preview){$('result').textContent=`Preview only: ${payload.service_date}, ${payload.estimated_kg}kg, ${payload.detergent} detergent, ${money(quote())}. Drop before 10am; collect after 3pm once ready. No booking has been placed.`;$('result').focus();return;}
+    const serial=JSON.stringify(payload);if(previousPayload&&previousPayload!==serial)requestId=crypto.randomUUID();previousPayload=serial;
+    if(cfg.mode==='production'&&!humanToken){$('result').textContent='Please complete the verification before continuing.';return;}
+    busy=true;$('checkout').disabled=true;$('result').textContent='Reserving your day and opening secure checkout…';
+    try{
+      const data=await api('checkout',{...payload,request_id:requestId,turnstile_token:humanToken});
+      const target=new URL(data.payment_url);
+      if(!['https://sandbox.connectedpayments.commbank.com.au','https://connectedpayments.commbank.com.au'].includes(target.origin))throw new Error('Payment checkout is unavailable. Please contact us.');
+      $('result').textContent=`Your reference is ${data.reference}. Your slot is held for 15 minutes. Complete payment to confirm.`;
+      location.assign(target.href);
+    }catch(e){$('result').textContent=e.message;$('result').className='error';$('result').focus();busy=false;$('checkout').disabled=false;humanToken='';if(window.turnstile)window.turnstile.reset();}
+  });
+  quote();loadDates();
+})();
