@@ -118,5 +118,11 @@
   "photoInside": "洗衣店內部",
   "photoVending": "洗衣粉及零食自動售貨機",
   "chartHour": "按小時統計的繁忙程度",
-  "chartDay": "一週各天的繁忙程度"
+  "chartDay": "一週各天的繁忙程度",
+  "washTitle1": "感應付款",
+  "washTitle2": "選擇洗滌程序",
+  "washTitle3": "加入洗衣粉",
+  "washTitle4": "按綠色按鈕",
+  "dryTitle2": "選擇烘乾程序",
+  "dryTitle3": "關門開始"
 }

@@ -118,5 +118,11 @@
   "photoInside": "세탁소 내부",
   "photoVending": "세제 및 간식 자판기",
   "chartHour": "시간대별 혼잡도",
-  "chartDay": "요일별 혼잡도"
+  "chartDay": "요일별 혼잡도",
+  "washTitle1": "태그하여 결제하기",
+  "washTitle2": "세탁 코스 선택하기",
+  "washTitle3": "세제 넣기",
+  "washTitle4": "초록색 버튼 누르기",
+  "dryTitle2": "건조 코스 선택하기",
+  "dryTitle3": "문을 닫아 시작하기"
 }

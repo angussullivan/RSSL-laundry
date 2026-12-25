@@ -118,5 +118,11 @@
   "photoInside": "Interior da lavanderia",
   "photoVending": "Máquinas de venda de sabão e lanches",
   "chartHour": "Movimento por hora",
-  "chartDay": "Movimento por dia da semana"
+  "chartDay": "Movimento por dia da semana",
+  "washTitle1": "Pague por aproximação",
+  "washTitle2": "Escolha o ciclo de lavagem",
+  "washTitle3": "Adicione sabão em pó",
+  "washTitle4": "Pressione o botão verde",
+  "dryTitle2": "Escolha o ciclo de secagem",
+  "dryTitle3": "Feche a porta para começar"
 }

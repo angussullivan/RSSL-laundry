@@ -118,5 +118,11 @@
   "photoInside": "洗衣店内部",
   "photoVending": "洗衣粉及零食自动售货机",
   "chartHour": "按小时统计的繁忙程度",
-  "chartDay": "一周各天的繁忙程度"
+  "chartDay": "一周各天的繁忙程度",
+  "washTitle1": "轻触付款",
+  "washTitle2": "选择洗涤程序",
+  "washTitle3": "加入洗衣粉",
+  "washTitle4": "按绿色按钮",
+  "dryTitle2": "选择烘干程序",
+  "dryTitle3": "关门开始"
 }

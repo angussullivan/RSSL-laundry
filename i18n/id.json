@@ -118,5 +118,11 @@
   "photoInside": "Bagian dalam laundry",
   "photoVending": "Mesin penjual deterjen dan makanan ringan",
   "chartHour": "Kesibukan per jam",
-  "chartDay": "Kesibukan per hari dalam seminggu"
+  "chartDay": "Kesibukan per hari dalam seminggu",
+  "washTitle1": "Ketuk untuk membayar",
+  "washTitle2": "Pilih siklus pencucian",
+  "washTitle3": "Tambahkan bubuk deterjen",
+  "washTitle4": "Tekan tombol hijau",
+  "dryTitle2": "Pilih siklus pengeringan",
+  "dryTitle3": "Tutup pintu untuk memulai"
 }

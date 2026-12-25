@@ -118,5 +118,11 @@
   "photoInside": "Im Waschsalon",
   "photoVending": "Waschpulver- und Snackautomaten",
   "chartHour": "Auslastung nach Tageszeit",
-  "chartDay": "Auslastung nach Wochentag"
+  "chartDay": "Auslastung nach Wochentag",
+  "washTitle1": "Kontaktlos bezahlen",
+  "washTitle2": "Waschprogramm wählen",
+  "washTitle3": "Waschpulver einfüllen",
+  "washTitle4": "Grünen Knopf drücken",
+  "dryTitle2": "Trockenprogramm wählen",
+  "dryTitle3": "Zum Starten die Tür schließen"
 }

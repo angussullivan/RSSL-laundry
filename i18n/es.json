@@ -118,5 +118,11 @@
   "photoInside": "Interior de la lavandería",
   "photoVending": "Máquinas expendedoras de detergente y aperitivos",
   "chartHour": "Afluencia por hora",
-  "chartDay": "Afluencia por día de la semana"
+  "chartDay": "Afluencia por día de la semana",
+  "washTitle1": "Paga sin contacto",
+  "washTitle2": "Elige el ciclo de lavado",
+  "washTitle3": "Añade detergente en polvo",
+  "washTitle4": "Pulsa el botón verde",
+  "dryTitle2": "Elige el ciclo de secado",
+  "dryTitle3": "Cierra la puerta para comenzar"
 }

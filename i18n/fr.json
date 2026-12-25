@@ -118,5 +118,11 @@
   "photoInside": "Intérieur de la laverie",
   "photoVending": "Distributeurs de lessive et d’en-cas",
   "chartHour": "Affluence selon l’heure",
-  "chartDay": "Affluence selon le jour de la semaine"
+  "chartDay": "Affluence selon le jour de la semaine",
+  "washTitle1": "Payez sans contact",
+  "washTitle2": "Choisissez le cycle de lavage",
+  "washTitle3": "Ajoutez la lessive en poudre",
+  "washTitle4": "Appuyez sur le bouton vert",
+  "dryTitle2": "Choisissez le cycle de séchage",
+  "dryTitle3": "Fermez la porte pour démarrer"
 }

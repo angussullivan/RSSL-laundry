@@ -118,5 +118,11 @@
   "photoInside": "Inside the laundry",
   "photoVending": "Laundry powder and snack vending machines",
   "chartHour": "Busyness by hour of day",
-  "chartDay": "Busyness by day of week"
+  "chartDay": "Busyness by day of week",
+  "washTitle1": "Tap to pay",
+  "washTitle2": "Choose your wash cycle",
+  "washTitle3": "Add washing powder",
+  "washTitle4": "Press the green button",
+  "dryTitle2": "Choose your drying cycle",
+  "dryTitle3": "Close the door to start"
 }

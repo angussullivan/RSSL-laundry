@@ -118,5 +118,11 @@
   "photoInside": "店内",
   "photoVending": "洗剤・軽食の自動販売機",
   "chartHour": "時間帯別の混雑状況",
-  "chartDay": "曜日別の混雑状況"
+  "chartDay": "曜日別の混雑状況",
+  "washTitle1": "タッチして支払う",
+  "washTitle2": "洗濯コースを選ぶ",
+  "washTitle3": "洗剤を入れる",
+  "washTitle4": "緑のボタンを押す",
+  "dryTitle2": "乾燥コースを選ぶ",
+  "dryTitle3": "ドアを閉めて開始"
 }

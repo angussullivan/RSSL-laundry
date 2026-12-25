@@ -1,6 +1,11 @@
 (() => {
 'use strict';
 const english = {
+"dryTitle2":"Choose your drying cycle","dryTitle3":"Close the door to start",
+"washTitle1":"Tap to pay",
+"washTitle2":"Choose your wash cycle",
+"washTitle3":"Add washing powder",
+"washTitle4":"Press the green button",
   "about": "About",
   "how": "How to use",
   "pricing": "Pricing",
@@ -130,7 +135,7 @@ const picker=document.getElementById('site-language');
 function render(){
  document.documentElement.lang=current==='en'?'en-AU':current;
  document.documentElement.dir=current==='ar'?'rtl':'ltr';
- document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=t(el.dataset.i18n);});
+ document.querySelectorAll('[data-i18n]').forEach(el=>{el.textContent=el.hasAttribute("data-step-text")?t(el.dataset.i18n).replace(/^[0-9٠-٩۰-۹]+[.．、)\s]+/u,""):t(el.dataset.i18n);});
  for(const attr of ['placeholder','alt','aria-label'])document.querySelectorAll('[data-i18n-'+attr+']').forEach(el=>el.setAttribute(attr,t(el.getAttribute('data-i18n-'+attr))));
  picker.setAttribute('aria-label',t('language'));picker.value=current;
  document.title=(location.pathname.includes('wash-fold')?t('foldTitle'):t('selfTitle'))+' | Reservoir St Laundry';
@@ -139,7 +144,7 @@ function render(){
 async function setLanguage(code){
  if(!supported.includes(code))code='en'; const version=++request;
  try{
-  if(!cache[code]){const r=await fetch('/i18n/'+code+'.json?v=20261225-dryer-payment');if(!r.ok)throw Error('Language unavailable');cache[code]=await r.json();}
+  if(!cache[code]){const r=await fetch('/i18n/'+code+'.json?v=20261225-washer-cards');if(!r.ok)throw Error('Language unavailable');cache[code]=await r.json();}
   if(version!==request)return;
   current=code;pack=cache[code];render();
   try{localStorage.setItem('rssl-language',code);}catch{}
