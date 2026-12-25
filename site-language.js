@@ -1,6 +1,7 @@
 (() => {
 'use strict';
 const english = {
+"foldNav":"Wash and fold",
 "dryTitle2":"Choose your drying cycle","dryTitle3":"Close the door to start",
 "washTitle1":"Tap to pay",
 "washTitle2":"Choose your wash cycle",
@@ -144,7 +145,7 @@ function render(){
 async function setLanguage(code){
  if(!supported.includes(code))code='en'; const version=++request;
  try{
-  if(!cache[code]){const r=await fetch('/i18n/'+code+'.json?v=20261225-washer-cards');if(!r.ok)throw Error('Language unavailable');cache[code]=await r.json();}
+  if(!cache[code]){const r=await fetch('/i18n/'+code+'.json?v=20261225-fold-nav');if(!r.ok)throw Error('Language unavailable');cache[code]=await r.json();}
   if(version!==request)return;
   current=code;pack=cache[code];render();
   try{localStorage.setItem('rssl-language',code);}catch{}
