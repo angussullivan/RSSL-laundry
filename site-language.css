@@ -4,3 +4,34 @@ html{scroll-padding-top:110px}body{background:#fff}.site-nav,.site-nav.scrolled{
 @media(max-width:600px){.site-nav .nav-inner{height:132px;display:grid;grid-template-columns:1fr auto;grid-template-rows:40px 52px;gap:8px;padding:10px 16px}.site-nav .nav-logo{grid-column:1/-1;justify-self:start;font-size:20px}.site-nav .nav-controls{grid-column:1/-1;justify-content:space-between}.language-switch{flex-direction:row;align-items:center;gap:8px;font-size:12px;min-width:0}.language-switch>span{max-width:75px;overflow-wrap:anywhere}.language-switch select{width:180px;min-height:44px;font-size:16px}.site-nav .nav-links{top:132px}.hero{padding-top:165px}.site-nav~main{padding-top:145px}.site-nav~main .hero{padding-top:30px}html{scroll-padding-top:150px}.pricing-grid{grid-template-columns:1fr!important}.hero h1{font-size:42px;line-height:1.18;letter-spacing:0}.service-heading{font-size:26px}.service-card h3{overflow-wrap:break-word}.coming-soon-banner{font-size:26px;letter-spacing:1px}.contact-box{padding:26px}.instruction-content{padding:24px}.nav-links a{overflow-wrap:anywhere}}
 @media(max-width:360px){.language-switch select{width:145px}.site-nav .nav-logo{font-size:18px}}
 .about-grid>*,.photo-grid>*,.pricing-grid>*,.service-options>*,.booking-layout>*,.row>*{min-width:0}.info-card,.contact-info,.instruction-content{min-width:0;overflow-wrap:anywhere}.photo-grid img{max-width:100%;min-width:0}.info-card p,.service-detail,.price-note,.price-duration{overflow-wrap:anywhere}
+
+/* Approved balanced palette: airy, with gentle contrast. */
+:root{--text:#293f41;--text-light:#647270}
+body{background:#f7f6f2}
+.hero{background:#f7f6f2;border-bottom:1px solid #e7e8e0}
+.hero h1,.service-heading{color:#244845}
+.hero p.hero-lead,.hero p.hero-address{color:#62716b}
+.hero-tag{background:#edf2ec;border-color:#d4e0d6;color:#35665e}
+.hero-content>img{background:white;box-shadow:0 5px 18px rgba(34,65,54,.06)!important}
+.hero-cta,.hero-cta:hover{background:#326c60}
+.service-card{background:#fff;border:1px solid #dde3db;box-shadow:0 8px 24px rgba(27,61,43,.035)}
+.service-card.fold{background:#edf3ed;border-color:#ceddd1}
+.coming-soon-banner{background:#f3e5b9;color:#665423;border-bottom:1px solid #dfd0a0}
+.service-unavailable{border-color:#cbd9cc;color:#526b5a}
+.service-link{background:#f8faf7;border-color:#cad8cf;color:#285b50}
+#about,#contact{background:#fff}
+#instructions{background:#f7f6f2}
+#pricing{background:#edf3ed}
+.info-card,.instruction-content,.price-card,.price-card:hover,.contact-box,.contact-phone{background:white;border-color:#dde3db}
+.info-card-icon,.price-icon,.contact-phone-icon{background:#326c60}
+.section-label,#pricing .section-label{background:#f7f9f5;border-color:#d3dfd4;color:#35665e}
+footer{background:#f7f6f2}
+
+/* Matching wash-and-fold treatment; layout and booking mode are unchanged. */
+.site-nav~main{background:#f7f6f2}
+.site-nav~main>.hero .price-card{background:#edf3ed;border-color:#ceddd1}
+.site-nav~main>div:first-child{background:#f3e5b9!important;color:#665423!important;border-bottom-color:#dfd0a0!important;border-radius:12px}
+.site-nav~main>div:first-child .small{color:#665423}
+.site-nav~main .button{background:#326c60}
+.site-nav~main .button:disabled{background:#61757a}
+.site-nav~main .notice{background:#edf3ed;border-color:#ceddd1}
