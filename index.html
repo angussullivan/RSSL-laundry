@@ -1212,6 +1212,28 @@ section.hero{padding-bottom:32px}
 #pricing .price-note{grid-column:1/-1;margin-top:8px}
 }
 </style>
+<style>
+/* Responsive four-step washer grid, in reading order. */
+#instructions .washer-guide{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:stretch}
+#instructions .washer-guide>h3{grid-column:1/-1;margin:0 0 2px}
+#instructions .washer-guide>.washer-card{display:flex;flex-direction:column;min-width:0;margin:0;min-height:0}
+#instructions .washer-guide .washer-copy,#instructions .washer-guide .washer-card.compact .washer-copy{padding:20px;gap:12px}
+#instructions .washer-guide .washer-copy h4{font-size:21px;margin:4px 0 10px}
+#instructions .washer-guide .washer-copy p{font-size:16px;line-height:1.5}
+#instructions .washer-guide .washer-number{width:34px;height:34px;font-size:18px}
+#instructions .washer-guide .washer-photo{margin-top:auto;padding:10px;flex:0 0 auto}
+#instructions .washer-guide .washer-photo img{height:150px;width:100%;object-fit:contain}
+@media(min-width:900px){
+#instructions .washer-guide>.washer-card:not(.compact){display:grid;grid-template-columns:minmax(0,1fr) 155px}
+#instructions .washer-guide .washer-photo{margin-top:0;padding:10px;align-self:stretch}
+#instructions .washer-guide .washer-photo img{height:170px}
+}
+@media(max-width:600px){
+#instructions .washer-guide{grid-template-columns:minmax(0,1fr);gap:12px}
+#instructions .washer-guide .washer-copy,#instructions .washer-guide .washer-card.compact .washer-copy{padding:18px}
+#instructions .washer-guide .washer-photo img{height:180px}
+}
+</style>
 </head>
 <body>
 <!-- Navigation -->
