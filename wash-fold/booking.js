@@ -1,11 +1,14 @@
 /* No personal details or card data are persisted in browser storage. */
 (() => {
   const cfg = window.WASH_FOLD_CONFIG || {enabled:false};
-  const preview = new URLSearchParams(location.search).get('preview') === '1';
+  const preview = window.WASH_FOLD_PREVIEW_ONLY === true || new URLSearchParams(location.search).get('preview') === '1';
   const $ = id => document.getElementById(id);
   let humanToken = '';
   let busy = false, requestId = crypto.randomUUID(), previousPayload = '';
-  const money = cents => new Intl.NumberFormat('en-AU',{style:'currency',currency:'AUD'}).format(cents/100);
+  const locale=()=>window.SiteI18n?.language==='en'?'en-AU':(window.SiteI18n?.language||'en-AU');
+  const tr=(key,values={})=>window.SiteI18n?.t(key,values)||key;
+  let shownDates=[],lastPreview=null;
+  const money = cents => new Intl.NumberFormat(locale(),{style:'currency',currency:'AUD'}).format(cents/100);
   function quote(){
     const kg = Number($('weight').value);
     const cents = Math.max(4000, Math.round(kg*10)*80) + ($('detergent').value==='standard'?0:300);
@@ -35,21 +38,17 @@
     if(!cfg.enabled&&!preview){$('service-date').disabled=true;$('service-date').replaceChildren(new Option('Bookings opening soon',''));$('service-message').textContent='Wash & fold is coming soon. Explore your price below; online bookings are not open yet.';return;}
     try{
       const dates=preview?previewDates():(await api('availability',{})).dates;
-      $('service-date').replaceChildren(new Option('Choose a day',''));
-      for(const d of dates){
-        const label=new Intl.DateTimeFormat('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d.date+'T12:00:00Z'));
-        const option=new Option(`${label} · ${d.available?d.available+' spots':'Unavailable'}`,d.date);option.disabled=!d.available;$('service-date').add(option);
-      }
+      shownDates=dates;renderDates();
       $('service-date').disabled=false;
-      $('service-message').textContent=preview?'Design preview — availability is illustrative. No booking or payment will be made.':cfg.mode==='sandbox'?'Test checkout — use CBA test cards only. No real bookings.':'Two bookings per day. Reserve your preferred day below.';
-      $('checkout').textContent=preview?'Preview booking summary':'Continue to secure payment';$('checkout').disabled=false;loadHumanCheck();
+      $('service-message').textContent=preview?tr('testNotice'):cfg.mode==='sandbox'?'Test checkout — use CBA test cards only. No real bookings.':'Two bookings per day. Reserve your preferred day below.';
+      $('checkout').textContent=preview?tr('testButton'):'Continue to secure payment';$('checkout').disabled=false;loadHumanCheck();
     }catch(e){$('service-date').disabled=true;$('service-date').replaceChildren(new Option('Dates temporarily unavailable',''));$('service-message').textContent='Online booking is temporarily unavailable. Please try again later or text us.';}
   }
   $('booking-form').addEventListener('submit',async e=>{
     e.preventDefault();if(busy||(!cfg.enabled&&!preview))return;
     if(!$('booking-form').reportValidity())return;
     const payload=Object.fromEntries(new FormData(e.target));payload.estimated_kg=Number(payload.estimated_kg);payload.accepted_terms=true;
-    if(preview){$('result').textContent=`Preview only: ${payload.service_date}, ${payload.estimated_kg}kg, ${payload.detergent} detergent, ${money(quote())}. Drop before 10am; collect after 3pm once ready. No booking has been placed.`;$('result').focus();return;}
+    if(preview){lastPreview=payload;renderSummary();$('result').focus();return;}
     const serial=JSON.stringify(payload);if(previousPayload&&previousPayload!==serial)requestId=crypto.randomUUID();previousPayload=serial;
     if(cfg.mode==='production'&&!humanToken){$('result').textContent='Please complete the verification before continuing.';return;}
     busy=true;$('checkout').disabled=true;$('result').textContent='Reserving your day and opening secure checkout…';
@@ -61,5 +60,20 @@
       location.assign(target.href);
     }catch(e){$('result').textContent=e.message;$('result').className='error';$('result').focus();busy=false;$('checkout').disabled=false;humanToken='';if(window.turnstile)window.turnstile.reset();}
   });
+  function renderDates(){
+    if(!shownDates.length)return;
+    const selected=$('service-date').value;
+    $('service-date').replaceChildren(new Option(tr('chooseDay'),''));
+    for(const d of shownDates){
+      const label=new Intl.DateTimeFormat(locale(),{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d.date+'T12:00:00Z'));
+      const option=new Option(`${label} · ${d.available?tr('spots',{n:d.available}):tr('unavailable')}`,d.date);option.disabled=!d.available;$('service-date').add(option);
+    }
+    $('service-date').value=selected;
+  }
+  function renderSummary(){if(!lastPreview)return;const p=lastPreview;
+    const date=new Intl.DateTimeFormat(locale(),{dateStyle:'medium',timeZone:'UTC'}).format(new Date(p.service_date+'T12:00:00Z'));
+    $('result').textContent=tr('summary',{date,kg:p.estimated_kg,detergent:tr(p.detergent),price:money(Math.max(4000,Math.round(p.estimated_kg*10)*80)+(p.detergent==='standard'?0:300))});
+  }
+  window.addEventListener('site-language-change',()=>{quote();renderDates();renderSummary();});
   quote();loadDates();
 })();
