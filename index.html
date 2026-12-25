@@ -1234,6 +1234,20 @@ section.hero{padding-bottom:32px}
 #instructions .washer-guide .washer-photo img{height:180px}
 }
 </style>
+<style>
+/* Compact dryer steps: three across desktop, two on tablet, one on mobile. */
+#instructions .dryer-guide{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#instructions .dryer-guide>h3{grid-column:1/-1;margin:0 0 2px}
+#instructions .dryer-guide>.washer-card{display:flex;flex-direction:column;min-width:0;min-height:0;margin:0}
+#instructions .dryer-guide .washer-copy,#instructions .dryer-guide .washer-card.compact .washer-copy{padding:18px;gap:10px}
+#instructions .dryer-guide .washer-copy h4{font-size:21px;margin:4px 0 10px}
+#instructions .dryer-guide .washer-copy p{font-size:16px;line-height:1.5}
+#instructions .dryer-guide .washer-number{width:32px;height:32px;font-size:18px;flex-shrink:0}
+#instructions .dryer-guide .washer-photo{margin-top:auto;padding:10px}
+#instructions .dryer-guide .washer-photo img{height:145px;width:100%;object-fit:contain}
+@media(max-width:1099px){#instructions .dryer-guide{grid-template-columns:repeat(2,minmax(0,1fr))}#instructions .dryer-guide>.washer-card:last-child{grid-column:1/-1}}
+@media(max-width:600px){#instructions .dryer-guide{grid-template-columns:minmax(0,1fr);gap:12px}#instructions .dryer-guide .washer-photo img{height:180px}}
+</style>
 </head>
 <body>
 <!-- Navigation -->
