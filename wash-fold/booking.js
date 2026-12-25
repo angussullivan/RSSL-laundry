@@ -32,7 +32,7 @@
     const script=document.createElement('script');script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.onload=()=>window.turnstile.render('#human-check',{sitekey:cfg.turnstileSiteKey,callback:token=>{humanToken=token;},'expired-callback':()=>{humanToken='';}});document.head.append(script);
   }
   async function loadDates(){
-    if(!cfg.enabled&&!preview){$('service-message').textContent='Wash & fold is coming soon. Explore your price below; online bookings are not open yet.';return;}
+    if(!cfg.enabled&&!preview){$('service-date').disabled=true;$('service-date').replaceChildren(new Option('Bookings opening soon',''));$('service-message').textContent='Wash & fold is coming soon. Explore your price below; online bookings are not open yet.';return;}
     try{
       const dates=preview?previewDates():(await api('availability',{})).dates;
       $('service-date').replaceChildren(new Option('Choose a day',''));
@@ -40,9 +40,10 @@
         const label=new Intl.DateTimeFormat('en-AU',{weekday:'short',day:'numeric',month:'short',timeZone:'UTC'}).format(new Date(d.date+'T12:00:00Z'));
         const option=new Option(`${label} · ${d.available?d.available+' spots':'Unavailable'}`,d.date);option.disabled=!d.available;$('service-date').add(option);
       }
+      $('service-date').disabled=false;
       $('service-message').textContent=preview?'Design preview — availability is illustrative. No booking or payment will be made.':cfg.mode==='sandbox'?'Test checkout — use CBA test cards only. No real bookings.':'Two bookings per day. Reserve your preferred day below.';
       $('checkout').textContent=preview?'Preview booking summary':'Continue to secure payment';$('checkout').disabled=false;loadHumanCheck();
-    }catch(e){$('service-message').textContent='Online booking is temporarily unavailable. Please try again later or text us.';}
+    }catch(e){$('service-date').disabled=true;$('service-date').replaceChildren(new Option('Dates temporarily unavailable',''));$('service-message').textContent='Online booking is temporarily unavailable. Please try again later or text us.';}
   }
   $('booking-form').addEventListener('submit',async e=>{
     e.preventDefault();if(busy||(!cfg.enabled&&!preview))return;
