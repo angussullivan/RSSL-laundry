@@ -58,7 +58,7 @@ const english = {
   "pack": "Per pack",
   "packText": "One pack per wash · Available on-site",
   "textUs": "Text us",
-  "contactText": "Questions about our services or machines? Send a text and we’ll get back to you. Text messages only—no phone calls, please.",
+  "contactText": "Questions about our services or machines? Email us or send a text and we’ll get back to you. No phone calls, please.",
   "sms": "Text / SMS only",
   "wfHero": "Your laundry. Our to-do list.",
   "wfLead": "Drop it off in the morning. Pick it up fresh, folded and ready to put away.",
@@ -149,7 +149,7 @@ function render(){
 async function setLanguage(code){
  if(!supported.includes(code))code='en'; const version=++request;
  try{
-  if(!cache[code]){const r=await fetch('/i18n/'+code+'.json?v=20261225-email-test');if(!r.ok)throw Error('Language unavailable');cache[code]=await r.json();}
+  if(!cache[code]){const r=await fetch('/i18n/'+code+'.json?v=20261225-support-email');if(!r.ok)throw Error('Language unavailable');cache[code]=await r.json();}
   if(version!==request)return;
   current=code;pack=cache[code];render();
   try{localStorage.setItem('rssl-language',code);}catch{}
