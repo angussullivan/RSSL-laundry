@@ -1164,6 +1164,54 @@ footer{border-top:1px solid #dce4e3}
 #about .about-text>p{margin-bottom:18px}
 @media(max-width:600px){#about .about-grid{gap:24px;margin-top:24px}#about .info-card{padding:16px;column-gap:12px;grid-template-columns:34px minmax(0,1fr)}#about .info-card-icon{width:34px;height:34px}}
 </style>
+<style>
+/* Whole-page spacing pass: retain readable copy and useful image sizes. */
+#about,#instructions,#pricing,#contact{padding-top:56px;padding-bottom:56px}
+.section-label{margin-bottom:12px}.section-title{margin-bottom:12px}.section-subtitle{margin-bottom:26px}
+section.hero{padding-bottom:40px}.hero-tag{margin-bottom:14px}.hero-actions{margin-bottom:24px}
+section.hero .service-heading{margin-bottom:16px}section.hero .service-detail{margin-bottom:14px}
+section.hero .service-card p{margin-bottom:12px}
+#instructions .washer-card{min-height:0;margin-bottom:12px}
+#instructions .washer-copy{padding:24px;gap:14px}
+#instructions .washer-card.compact .washer-copy{padding:20px 24px}
+#instructions .washer-photo{padding:12px}
+#instructions .washer-photo img{height:220px}
+#instructions .dryer-guide{margin-top:28px}
+#instructions .washer-guide>h3,#instructions .dryer-guide>h3{margin-bottom:16px}
+#instructions .cash-badge{margin-top:16px}
+#pricing .pricing-grid{gap:16px;max-width:100%!important}
+#pricing .price-card{padding:24px;border-radius:18px}
+#pricing .price-icon{width:44px;height:44px;margin-bottom:14px}
+#pricing .price-icon svg{width:24px;height:24px}
+#pricing .price-duration{margin-bottom:12px}
+#pricing .price-note{padding-top:12px}
+#contact .contact-box{padding:28px;gap:0}
+#contact .contact-visual{display:none}
+#contact .contact-info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+#contact .contact-info>h3,#contact .contact-info>p,#contact .message-only-badge{grid-column:1/-1}
+#contact .contact-info>h3{margin-bottom:0}
+#contact .contact-info>p{margin:0 0 4px}
+#contact .contact-phone{margin:0;padding:16px;gap:12px}
+#contact .contact-phone-icon{width:40px;height:40px}
+#contact .message-only-badge{justify-self:start}
+footer{padding-top:24px;padding-bottom:24px}
+@media(max-width:768px){
+#about,#instructions,#pricing,#contact{padding:40px 20px}
+section.hero{padding-bottom:32px}
+.section-subtitle{margin-bottom:22px}
+#about .photo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+#instructions .washer-copy,#instructions .washer-card.compact .washer-copy{padding:20px 18px;gap:12px}
+#contact .contact-box{padding:20px;text-align:start}
+#contact .contact-info{grid-template-columns:minmax(0,1fr)}
+#contact .contact-phone{padding:14px}
+#pricing .price-card{display:grid;grid-template-columns:44px minmax(0,1fr) auto;column-gap:14px;row-gap:4px;padding:20px;text-align:start;align-items:center}
+#pricing .price-icon{grid-column:1;grid-row:1 / span 2;margin:0}
+#pricing .price-card h3{grid-column:2;grid-row:1;margin:0}
+#pricing .price-amount{grid-column:3;grid-row:1 / span 2;font-size:2.2rem;margin:0}
+#pricing .price-duration{grid-column:2;grid-row:2;margin:0}
+#pricing .price-note{grid-column:1/-1;margin-top:8px}
+}
+</style>
 </head>
 <body>
 <!-- Navigation -->
@@ -1343,7 +1391,7 @@ footer{border-top:1px solid #dce4e3}
 <div class="section-inner">
 <div class="section-label reveal" data-i18n="contact">Contact</div>
 <h2 class="section-title reveal" data-i18n="contact">Contact</h2>
-<p class="section-subtitle reveal" data-i18n="textUs">Text us</p>
+
 <div class="contact-box reveal">
 <div class="contact-info">
 <h3 data-i18n="textUs">Text us</h3>
